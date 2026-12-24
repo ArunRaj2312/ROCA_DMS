@@ -70,12 +70,12 @@ interface IExistingDocument {
 }
 
 interface IRequestFormProps {
-  mode: "new" | "edit" |"view";
+  mode: "new" | "edit" | "view";
   requestId: number | null;
   onClose: () => void;
 }
 
-const MAX_FILE_SIZE = 30 * 1024 * 1024;
+const MAX_FILE_SIZE = 31 * 1024 * 1024;
 
 const initialFormData: IRequestFormData = {
   Title: "",
@@ -112,6 +112,9 @@ const RequestForm: React.FC<IRequestFormProps> = ({
     ...initialFormData,
   });
 
+  const isReopenedEdit =
+    isEditMode && formData.Status?.trim().toLowerCase() === "reopened";
+
   const [natureOptions, setNatureOptions] = useState<IOption[]>([]);
   const [departmentOptions, setDepartmentOptions] = useState<IOption[]>([]);
   const [brandOptions, setBrandOptions] = useState<IOption[]>([]);
@@ -134,6 +137,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
   const [dragOver, setDragOver] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isChanged, setIsChanged] = useState<boolean>(false);
 
   const showToast = (
     severity: "success" | "error" | "warn" | "info",
@@ -152,6 +156,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
     field: K,
     value: IRequestFormData[K],
   ): void => {
+    setIsChanged(true);
     setFormData((previous) => ({
       ...previous,
       [field]: value,
@@ -159,6 +164,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
   };
 
   const handleProcessOwnerChange = (selectedUsers: IPickerEmployee[]): void => {
+    setIsChanged(true);
     setSelectedProcessOwner(selectedUsers);
 
     updateField("ProcessOwnerEmail", selectedUsers[0]?.Email || "");
@@ -207,8 +213,6 @@ const RequestForm: React.FC<IRequestFormProps> = ({
     try {
       setLoading(true);
 
-
-      
       const [
         natureData,
         departmentData,
@@ -244,6 +248,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
 
         populateForm(item, employeeData);
         setExistingDocuments(documents || []);
+        setIsChanged(false);
       }
     } catch (error) {
       console.error("Error loading request form:", error);
@@ -254,19 +259,23 @@ const RequestForm: React.FC<IRequestFormProps> = ({
     }
   };
 
-  // Reference ID auto-population is used when creating a new request.
+  // Reference ID auto-population is used when creating a new request
+  // or editing a request with Reopened status.
   const handleChange = async (
     field: keyof IRequestFormData,
     value: any,
   ): Promise<void> => {
     // Handle other fields normally.
-    if (field !== "RefID" || isEditMode) {
+    if (field !== "RefID" || (isEditMode && !isReopenedEdit)) {
+      setIsChanged(true);
       setFormData((previous) => ({
         ...previous,
         [field]: value,
       }));
       return;
     }
+
+    setIsChanged(true);
 
     // Reference ID cleared.
     if (value === null || value === undefined || value === "") {
@@ -296,7 +305,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
         Month: new Date().getMonth() + 1,
         Year: new Date().getFullYear(),
 
-        Status: "",
+        Status: isReopenedEdit ? previous.Status : "",
       }));
 
       // Clear selected Process Owner.
@@ -369,7 +378,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
         Month: item.Month ?? new Date().getMonth() + 1,
         Year: item.Year ?? new Date().getFullYear(),
 
-        Status: "",
+        Status: isReopenedEdit ? previous.Status : "",
       }));
 
       showToast(
@@ -578,6 +587,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
     }
 
     if (valid.length) {
+      setIsChanged(true);
       setFiles((previous) => [...previous, ...valid]);
 
       // showToast(
@@ -589,12 +599,14 @@ const RequestForm: React.FC<IRequestFormProps> = ({
   };
 
   const removeFile = (index: number): void => {
+    setIsChanged(true);
     setFiles((previous) => previous.filter((_, i) => i !== index));
   };
 
   const removeReferenceDocument = (index: number): void => {
     // This removes the file only from the copy selection.
     // The original reference document is not deleted.
+    setIsChanged(true);
     setExistingDocuments((previous) => previous.filter((_, i) => i !== index));
   };
 
@@ -603,6 +615,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
   ): Promise<void> => {
     event.preventDefault();
 
+    if (isEditMode && !isChanged) return;
     if (loading || isSubmitting || !validateForm()) return;
     setIsSubmitting(true);
 
@@ -638,62 +651,59 @@ const RequestForm: React.FC<IRequestFormProps> = ({
           "Request Submitted",
           "The reopened request has been updated successfully.",
         );
-      } 
-      else {
-    // Create a new request.
-    const itemId = await addRequest(submitData);
+      } else {
+        // Create a new request.
+        const itemId = await addRequest(submitData);
 
-    // Calculate and save Active/Inactive status.
-    await updateRequestActiveOrInactive(itemId);
+        // Calculate and save Active/Inactive status.
+        await updateRequestActiveOrInactive(itemId);
 
-    // Generate and save the Request ID.
-    const reqID = await generateNextRequestID();
+        // Generate and save the Request ID.
+        const reqID = await generateNextRequestID();
 
-    await updateRequestID(itemId, reqID);
+        await updateRequestID(itemId, reqID);
 
-    // Create AuditLog entry.
-    await addAuditLog(itemId, "Submitted", "-");
+        // Create AuditLog entry.
+        await addAuditLog(itemId, "Submitted", "-");
 
-    // Copy selected reference documents.
-    if (existingDocuments.length > 0) {
-        await copyRequestDocuments(existingDocuments, itemId);
-    }
+        // Copy selected reference documents.
+        if (existingDocuments.length > 0) {
+          await copyRequestDocuments(existingDocuments, itemId);
+        }
 
-    // Upload newly selected files.
-    if (files.length > 0) {
-        await uploadRequestFiles(itemId, files);
-    }
+        // Upload newly selected files.
+        if (files.length > 0) {
+          await uploadRequestFiles(itemId, files);
+        }
 
-    // Send email to Management.
-    // Email failure should not undo the saved request.
-    try {
-        await sendNewRequestEmail(itemId);
-    } catch (emailError) {
-        console.error(
+        // Send email to Management.
+        // Email failure should not undo the saved request.
+        try {
+          await sendNewRequestEmail(itemId);
+        } catch (emailError) {
+          console.error(
             "Request saved, but new request email failed:",
-            emailError
-        );
+            emailError,
+          );
 
-        showToast(
+          showToast(
             "warn",
             "Email Notification",
-            "Request saved successfully, but the email notification could not be sent."
+            "Request saved successfully, but the email notification could not be sent.",
+          );
+        }
+
+        showToast(
+          "success",
+          "Request Submitted",
+          `Request ${reqID} saved successfully.`,
         );
-    }
+      }
 
-    showToast(
-        "success",
-        "Request Submitted",
-        `Request ${reqID} saved successfully.`
-    );
-}
-
-     // Display toast before closing the form
+      // Display toast before closing the form
       setTimeout(() => {
         onClose();
-      }, 1500);
-
-
+      }, 900);
     } catch (error) {
       console.error("Request submission error:", error);
 
@@ -718,9 +728,8 @@ const RequestForm: React.FC<IRequestFormProps> = ({
   };
 
   useEffect(() => {
-
- populateForm(initialFormData, []);
-        setExistingDocuments( []);
+    populateForm(initialFormData, []);
+    setExistingDocuments([]);
     void getData();
 
     const fontLink = document.createElement("link");
@@ -733,7 +742,6 @@ const RequestForm: React.FC<IRequestFormProps> = ({
       document.head.removeChild(fontLink);
     };
   }, [requestId, mode]);
-
 
   return (
     <div className={styles.requestForm}>
@@ -749,7 +757,6 @@ const RequestForm: React.FC<IRequestFormProps> = ({
         </div>
 
         <div className={styles.cardBody}>
-          
           {loading && (
             <div style={{ padding: "15px", textAlign: "center" }}>
               Loading request details...
@@ -810,14 +817,21 @@ const RequestForm: React.FC<IRequestFormProps> = ({
 
                   <Dropdown
                     value={formData.RefID}
-                    options={refOptions}
+                    options={
+                      isReopenedEdit && requestId !== null
+                        ? refOptions.filter(
+                            (option) =>
+                              Number(option.value) !== Number(requestId),
+                          )
+                        : refOptions
+                    }
                     onChange={(e) => void handleChange("RefID", e.value)}
                     placeholder="Select Request ID"
                     optionLabel="label"
                     optionValue="value"
                     filter
                     showClear={true}
-                    disabled={isEditMode}
+                    disabled={isEditMode && !isReopenedEdit}
                   />
                 </div>
               </div>
@@ -976,38 +990,37 @@ const RequestForm: React.FC<IRequestFormProps> = ({
                   </div>
 
                   <Calendar
-    value={formData.ContractPeriodEnd}
-    onChange={e => {
-        const endDate = (e.value as Date) ?? null;
+                    value={formData.ContractPeriodEnd}
+                    onChange={(e) => {
+                      const endDate = (e.value as Date) ?? null;
 
-        if (
-            endDate &&
-            formData.ContractPeriodStart
-        ) {
-            const selectedStart = new Date(formData.ContractPeriodStart);
-            const selectedEnd = new Date(endDate);
+                      if (endDate && formData.ContractPeriodStart) {
+                        const selectedStart = new Date(
+                          formData.ContractPeriodStart,
+                        );
+                        const selectedEnd = new Date(endDate);
 
-            selectedStart.setHours(0, 0, 0, 0);
-            selectedEnd.setHours(0, 0, 0, 0);
+                        selectedStart.setHours(0, 0, 0, 0);
+                        selectedEnd.setHours(0, 0, 0, 0);
 
-            if (selectedEnd < selectedStart) {
-                showToast(
-                    "warn",
-                    "Invalid Contract Period",
-                    "End Date cannot be earlier than Start Date."
-                );
+                        if (selectedEnd < selectedStart) {
+                          showToast(
+                            "warn",
+                            "Invalid Contract Period",
+                            "End Date cannot be earlier than Start Date.",
+                          );
 
-                return;
-            }
-        }
+                          return;
+                        }
+                      }
 
-        updateField("ContractPeriodEnd", endDate);
-    }}
-    placeholder="dd-mm-yyyy"
-    showIcon
-    dateFormat="dd-mm-yy"
-    minDate={formData.ContractPeriodStart ?? undefined}
-/>
+                      updateField("ContractPeriodEnd", endDate);
+                    }}
+                    placeholder="dd-mm-yyyy"
+                    showIcon
+                    dateFormat="dd-mm-yy"
+                    minDate={formData.ContractPeriodStart ?? undefined}
+                  />
                 </div>
 
                 <div className={styles.formField}>
@@ -1221,9 +1234,20 @@ const RequestForm: React.FC<IRequestFormProps> = ({
 
           <Button
             type="submit"
-            label={isSubmitting ? "Submitting..." :formData.Status == "Reopened"? "Re-submit":"Submit"}
+            label={
+              isSubmitting
+                ? "Submitting..."
+                : formData.Status == "Reopened"
+                  ? "Re-submit"
+                  : "Submit"
+            }
             icon={isSubmitting ? "pi pi-spin pi-spinner" : "pi pi-check"}
-            disabled={loading || isSubmitting}
+            disabled={loading || isSubmitting || (isEditMode && !isChanged)}
+            style={
+              isEditMode && !isChanged
+                ? { cursor: "not-allowed", pointerEvents: "auto" }
+                : undefined
+            }
           />
         </div>
       </form>

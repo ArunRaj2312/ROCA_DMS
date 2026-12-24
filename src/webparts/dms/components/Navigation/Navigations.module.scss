@@ -24,12 +24,28 @@ $text: #ffffff;
   box-sizing: border-box;
   width: 290px;
   min-height: calc(100vh - 75px); // was 100vh; 75px is the header height
+  max-height: calc(100vh - 75px);
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 64px 8px 16px;
   background: $bg;
   color: $text;
   font-family: "Poppins", sans-serif;
   font-size: 15px;
   transition: width 0.25s ease;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
 }
 
 .collapseBtn {
@@ -115,9 +131,82 @@ $text: #ffffff;
   display: inline;
 }
 
+.collapsedNav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.collapsedItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: $text;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: $text;
+    background: $highlight;
+  }
+
+  &.active {
+    background: #ffffff;
+    color: $bg;
+  }
+}
+
 // Collapsed: icons only
 .sidebar.collapsed {
   width: 68px;
+  padding: 12px 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  .collapseBtn {
+    position: static;
+    margin: 0 auto 6px;
+    flex-shrink: 0;
+  }
+
+  .newRequestButton {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0 0 6px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2799df 0%, #37b2be 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+
+    .newRequestIcon {
+      background: transparent;
+      width: auto;
+      height: auto;
+    }
+
+    &:hover {
+      filter: brightness(1.06);
+      background: linear-gradient(135deg, #2799df 0%, #37b2be 100%);
+    }
+  }
 
   .label,
   .arrow {
@@ -137,28 +226,42 @@ $text: #ffffff;
 
 .newRequestButton {
     width: calc(100% - 16px);
-    min-height: 42px;
-    margin: 12px 8px 8px;
-    padding: 10px 12px;
+    min-height: 48px;
+    margin: 0 8px 12px;
+    padding: 7px 14px;
 
     display: flex;
     align-items: center;
     gap: 12px;
 
-    background-color: #ffffff;
-    color: #26798a;
-    border: none;
-    border-radius: 7px;
+    background: linear-gradient(90deg, #2799df 0%, #37b2be 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
 
     cursor: pointer;
 
     font-family: "Poppins", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
 
-    transition: background-color 0.2s ease;
+    transition: filter 0.2s ease, transform 0.2s ease;
 
     &:hover {
-        background-color: #e8f3f5;
+        filter: brightness(1.06);
     }
+}
+
+.newRequestIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    flex-shrink: 0;
 }

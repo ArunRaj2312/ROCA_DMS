@@ -25,6 +25,7 @@ const Roles: React.FC = () => {
 
     // Toast Reference
     const toast = useRef<Toast>(null);
+    const [isChanged, setIsChanged] = useState(false);
 
     // Initial State
     const [state, setState] = useState<IRolesState>({
@@ -111,6 +112,8 @@ const Roles: React.FC = () => {
     // Open Dialog for Adding New Role
     const openDialog = () => {
 
+        setIsChanged(false);
+
         updateState({
             showDialog: true,
             roleName: "",
@@ -122,6 +125,8 @@ const Roles: React.FC = () => {
 
     // Open Dialog for Editing Role
     const editRole = (role: IRole) => {
+
+        setIsChanged(false);
 
         updateState({
             showDialog: true,
@@ -135,6 +140,8 @@ const Roles: React.FC = () => {
     // Close Dialog
     const closeDialog = () => {
 
+        setIsChanged(false);
+
         updateState({
             showDialog: false,
             roleName: "",
@@ -146,6 +153,10 @@ const Roles: React.FC = () => {
 
     // Add or Update Role
     const saveRole = async () => {
+
+        if (state.selectedRoleId !== null && !isChanged) {
+            return;
+        }
 
         const roleName = state.roleName.trim();
 
@@ -313,7 +324,12 @@ const Roles: React.FC = () => {
                 className={styles.addButton}
                 onClick={saveRole}
                 loading={state.saving}
-                disabled={state.saving}
+                disabled={state.saving || (state.selectedRoleId !== null && !isChanged)}
+                style={
+                    state.selectedRoleId !== null && !isChanged
+                        ? { cursor: "not-allowed", pointerEvents: "auto" }
+                        : undefined
+                }
             />
 
         </div>
@@ -506,6 +522,7 @@ const Roles: React.FC = () => {
 
         if (/^[A-Za-z\s]*$/.test(value)) {
             updateState({ roleName: value });
+            setIsChanged(true);
         }
     }}
     placeholder="Enter Role Name"
@@ -515,7 +532,8 @@ const Roles: React.FC = () => {
 
                             if (
                                 e.key === "Enter" &&
-                                !state.saving
+                                !state.saving &&
+                                (state.selectedRoleId === null || isChanged)
                             ) {
                                void saveRole();
                             }

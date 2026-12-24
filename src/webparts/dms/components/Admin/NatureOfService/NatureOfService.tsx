@@ -25,6 +25,7 @@ const NatureOfService: React.FC = () => {
 
     // Toast Reference
     const toast = useRef<Toast>(null);
+    const [isChanged, setIsChanged] = useState(false);
 
 
     // Initial State
@@ -123,6 +124,8 @@ const NatureOfService: React.FC = () => {
     // Open Dialog for Adding New Nature of Service
     const openDialog = () => {
 
+        setIsChanged(false);
+
         updateState({
             showDialog: true,
             natureOfServiceName: "",
@@ -137,6 +140,8 @@ const NatureOfService: React.FC = () => {
         nature: INatureOfService
     ) => {
 
+        setIsChanged(false);
+
         updateState({
             showDialog: true,
             natureOfServiceName: nature.Title,
@@ -149,6 +154,8 @@ const NatureOfService: React.FC = () => {
     // Close Dialog
     const closeDialog = () => {
 
+        setIsChanged(false);
+
         updateState({
             showDialog: false,
             natureOfServiceName: "",
@@ -160,6 +167,10 @@ const NatureOfService: React.FC = () => {
 
     // Add or Update Nature of Service
     const saveNatureOfService = async () => {
+
+        if (state.selectedNatureOfServiceId !== null && !isChanged) {
+            return;
+        }
 
         const natureOfServiceName =
             state.natureOfServiceName.trim();
@@ -337,7 +348,15 @@ const NatureOfService: React.FC = () => {
                 className={styles.addButton}
                 onClick={saveNatureOfService}
                 loading={state.saving}
-                disabled={state.saving}
+                disabled={
+                    state.saving ||
+                    (state.selectedNatureOfServiceId !== null && !isChanged)
+                }
+                style={
+                    state.selectedNatureOfServiceId !== null && !isChanged
+                        ? { cursor: "not-allowed", pointerEvents: "auto" }
+                        : undefined
+                }
             />
 
         </div>
@@ -536,6 +555,7 @@ const NatureOfService: React.FC = () => {
 
         if (/^[A-Za-z\s]*$/.test(value)) {
             updateState({ natureOfServiceName: value });
+            setIsChanged(true);
         }
     }}
     placeholder="Enter Nature of Service"
@@ -546,7 +566,8 @@ const NatureOfService: React.FC = () => {
 
                             if (
                                 e.key === "Enter" &&
-                                !state.saving
+                                !state.saving &&
+                                (state.selectedNatureOfServiceId === null || isChanged)
                             ) {
                               void  saveNatureOfService();
                             }

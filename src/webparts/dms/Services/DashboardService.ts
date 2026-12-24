@@ -1,4 +1,3 @@
-
 import { getSP } from "./initService";
 
 import { IRequest } from "../components/Dashboard/IDashboard";
@@ -9,68 +8,55 @@ import "@pnp/sp/items";
 const REQUEST_LIST = "Requests";
 
 export const getDashboardRequests = async (): Promise<IRequest[]> => {
+  try {
+    const sp = getSP();
 
-    try {
+    const items = await sp.web.lists
+      .getByTitle(REQUEST_LIST)
+      .items.select(
+        "Id",
+        "Title",
+        "ReqID",
 
-        const sp = getSP();
+        "VendorCode",
+        "VendorFirmName",
+        "VendorContactNumber",
+        "VendorContactName",
+        "VendorEmailID",
 
-        const items = await sp.web.lists
-            .getByTitle(REQUEST_LIST)
-            .items
-            .select(
-                "Id",
-                "Title",
-                "ReqID",
+        "ContractPeriodStart",
+        "ContractPeriodEnd",
 
-                "VendorCode",
-                "VendorFirmName",
-                "VendorContactNumber",
-                "VendorContactName",
-                "VendorEmailID",
+        "NatureOfService/Id",
+        "NatureOfService/Title",
 
-                "ContractPeriodStart",
-                "ContractPeriodEnd",
+        "Commercial",
 
-                "NatureOfService/Id",
-                "NatureOfService/Title",
+        "Location",
+        "Vertical",
+        "Department",
 
-                "Commercial",
+        "RefID/Id",
+        "RefID/Title",
 
-                "Location",
-                "Vertical",
-                "Department",
+        "ProcessOwner/Title",
+        "ProcessOwner/EMail",
 
-                "RefID/Id",
-                "RefID/Title",
+        "Requestor/Title",
 
-                "ProcessOwner/Title",
-                "ProcessOwner/EMail",
+        "Created",
+        "Author/Title",
 
-                "Requestor/Title",
+        "Status",
+        "ActiveOrInactive",
+      )
+      .expand("NatureOfService", "RefID", "ProcessOwner", "Requestor", "Author")
+      .orderBy("Modified", false)();
 
-                "Created",
-                "Author/Title",
+    return items as IRequest[];
+  } catch (error) {
+    console.error("Error fetching Requests list:", error);
 
-                "Status",
-                "ActiveOrInactive"
-            )
-            .expand(
-                "NatureOfService",
-                "RefID",
-                "ProcessOwner",
-                "Requestor",
-                "Author"
-            )();
-
-        return items as IRequest[];
-
-    } catch (error) {
-
-        console.error(
-            "Error fetching Requests list:",
-            error
-        );
-
-        throw error;
-    }
+    throw error;
+  }
 };

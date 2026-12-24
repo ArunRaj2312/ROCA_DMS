@@ -14,7 +14,7 @@ import {
     Send,
     Briefcase,
     RotateCcw,
-    FilePlus
+    Plus
 } from "lucide-react";
 
 import styles from "./Navigations.module.scss";
@@ -163,34 +163,6 @@ const Navigations: React.FC<INavigationsProps> = ({
             }`}
         >
 
-            {/* NEW REQUEST BUTTON */}
-
-            {access.isInitiator && (
-
-                <button
-                    type="button"
-                    onClick={onNewRequest}
-                    title="New Request"
-                    className={styles.newRequestButton}
-                    style={{
-                        justifyContent: collapsed
-                            ? "center"
-                            : "flex-start"
-                    }}
-                >
-
-                    <FilePlus size={20} />
-
-                    {!collapsed && (
-                        <span>
-                            New Request
-                        </span>
-                    )}
-
-                </button>
-
-            )}
-
             {/* COLLAPSE / EXPAND BUTTON */}
 
             <button
@@ -211,87 +183,148 @@ const Navigations: React.FC<INavigationsProps> = ({
                 />
             </button>
 
-            {/* NAVIGATION SECTIONS */}
+            {/* NEW REQUEST BUTTON */}
 
-            {visibleSections.map(
-                ({ title, icon: SectionIcon, items }) => (
+            {access.isInitiator && (
 
-                    <div
-                        key={title}
-                        className={styles.section}
-                    >
+                <button
+                    type="button"
+                    onClick={onNewRequest}
+                    title="New Request"
+                    aria-label="New Request"
+                    className={styles.newRequestButton}
+                    style={{
+                        justifyContent: collapsed
+                            ? "center"
+                            : "flex-start"
+                    }}
+                >
 
-                        {/* SECTION HEADER */}
+                    <span className={styles.newRequestIcon}>
+                        <Plus size={18} strokeWidth={2.5} />
+                    </span>
 
-                        <button
-                            type="button"
-                            className={styles.menuHeader}
-                            onClick={() => toggleSection(title)}
-                            aria-expanded={!!openSections[title]}
-                            title={title}
+                    {!collapsed && (
+                        <span>
+                            New Request
+                        </span>
+                    )}
+
+                </button>
+
+            )}
+
+            {/* NAVIGATION ITEMS */}
+
+            {collapsed ? (
+
+                <nav className={styles.collapsedNav}>
+
+                    {visibleSections.map(({ title, items }) => (
+
+                        items.map(({ label, path, icon: Icon }) => (
+
+                            <NavLink
+                                key={path}
+                                to={path}
+                                title={`${title} - ${label}`}
+                                aria-label={`${title} - ${label}`}
+                                className={({ isActive }) =>
+                                    `${styles.collapsedItem} ${
+                                        isActive
+                                            ? styles.active
+                                            : ""
+                                    }`
+                                }
+                            >
+                                <Icon size={20} />
+                            </NavLink>
+
+                        ))
+
+                    ))}
+
+                </nav>
+
+            ) : (
+
+                visibleSections.map(
+                    ({ title, icon: SectionIcon, items }) => (
+
+                        <div
+                            key={title}
+                            className={styles.section}
                         >
 
-                            <SectionIcon size={20} />
+                            {/* SECTION HEADER */}
 
-                            {!collapsed && (
-                                <>
-                                    <span className={styles.label}>
-                                        {title}
-                                    </span>
+                            <button
+                                type="button"
+                                className={styles.menuHeader}
+                                onClick={() => toggleSection(title)}
+                                aria-expanded={!!openSections[title]}
+                                title={title}
+                            >
 
-                                    <ChevronDown
-                                        size={18}
-                                        className={`${styles.arrow} ${
-                                            openSections[title]
-                                                ? styles.open
-                                                : ""
-                                        }`}
-                                    />
-                                </>
+                                <SectionIcon size={20} />
+
+                                <span className={styles.label}>
+                                    {title}
+                                </span>
+
+                                <ChevronDown
+                                    size={18}
+                                    className={`${styles.arrow} ${
+                                        openSections[title]
+                                            ? styles.open
+                                            : ""
+                                    }`}
+                                />
+
+                            </button>
+
+                            {/* SUBMENU */}
+
+                            {openSections[title] && (
+
+                                <nav className={styles.submenu}>
+
+                                    {items.map(
+                                        ({ label, path, icon: Icon }) => (
+
+                                            <NavLink
+                                                key={path}
+                                                to={path}
+                                                title={`${title} - ${label}`}
+                                                className={({ isActive }) =>
+                                                    `${styles.menuItem} ${
+                                                        isActive
+                                                            ? styles.active
+                                                            : ""
+                                                    }`
+                                                }
+                                            >
+
+                                                <Icon size={18} />
+
+                                                <span className={styles.label}>
+                                                    {label}
+                                                </span>
+
+                                            </NavLink>
+
+                                        )
+                                    )}
+
+                                </nav>
+
                             )}
 
-                        </button>
+                        </div>
 
-                        {/* SUBMENU */}
-
-                        {!collapsed && openSections[title] && (
-
-                            <nav className={styles.submenu}>
-
-                                {items.map(
-                                    ({ label, path, icon: Icon }) => (
-
-                                        <NavLink
-                                            key={path}
-                                            to={path}
-                                            title={`${title} - ${label}`}
-                                            className={({ isActive }) =>
-                                                `${styles.menuItem} ${
-                                                    isActive
-                                                        ? styles.active
-                                                        : ""
-                                                }`
-                                            }
-                                        >
-
-                                            <Icon size={18} />
-
-                                            <span className={styles.label}>
-                                                {label}
-                                            </span>
-
-                                        </NavLink>
-
-                                    )
-                                )}
-
-                            </nav>
-
-                        )}
-
-                    </div>
-
+                    )
                 )
+
             )}
 
         </aside>
