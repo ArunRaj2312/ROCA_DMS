@@ -7,7 +7,7 @@ import { getSP } from "./initService";
 import { IRole } from "../components/Admin/Roles/IRoles";
 
 
-
+const ROLES_LIST = "Roles";
 // Fetch all roles
 export const getRoles = async (): Promise<IRole[]> => {
     try {
@@ -18,7 +18,7 @@ export const getRoles = async (): Promise<IRole[]> => {
         
 
         const roles: IRole[] = await sp.web.lists
-            .getByTitle("Roles")
+            .getByTitle(ROLES_LIST)
             .items
             .select("Id", "Title")
             .orderBy("Id", true)();

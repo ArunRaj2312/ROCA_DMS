@@ -749,6 +749,7 @@ const RequestForm: React.FC<IRequestFormProps> = ({
         </div>
 
         <div className={styles.cardBody}>
+          
           {loading && (
             <div style={{ padding: "15px", textAlign: "center" }}>
               Loading request details...

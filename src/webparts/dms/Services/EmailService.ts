@@ -1,5 +1,5 @@
 
-import { getSP, getGraph, getMSGraphClient } from "./initService";
+import { getSP, getMSGraphClient,getCurrentSiteUrl } from "./initService";
 
 import "@pnp/sp/webs";
 import "@pnp/sp/lists";
@@ -10,8 +10,8 @@ import "@pnp/graph/mail/messages";
 
 const REQUEST_LIST = "Requests";
 const APPROVER_CONFIG_LIST = "ApproverConfig";
-const APPLICATION_BASE_URL =
-    "https://chandrudemo.sharepoint.com/sites/ROCADMS";
+// const APPLICATION_BASE_URL =
+//     "https://chandrudemo.sharepoint.com/sites/ROCADMS";
 
 
 
@@ -105,7 +105,11 @@ export const getRequestEmailDetails = async (
     console.log("Original Requestor:", item.Requestor);
     console.log("Requestor email:", item.Requestor?.EMail);
 
+    console.log("current site url:", getCurrentSiteUrl());
+
     return item as IRequestEmailDetails;
+
+
 };
 /* -----------------------------------------
    GET ALL MANAGEMENT EMAIL ADDRESSES
@@ -285,7 +289,7 @@ export const sendNewRequestEmail = async (
 
         const requestTable = getRequestDetailsTable(request);
 
-        const applicationLink = window.location.href;
+        // const applicationLink = window.location.href;
 
         
 
@@ -319,7 +323,7 @@ export const sendNewRequestEmail = async (
 
                <p>
     <a
-        href="https://chandrudemo.sharepoint.com/sites/ROCADMS"
+        href="${getCurrentSiteUrl()}"
         target="_blank"
     >
         Login to the Application
@@ -372,8 +376,9 @@ export const sendWorkflowNotificationEmail = async (
 
         const applicationLink =
     action === "Reopened"
-        ? `${APPLICATION_BASE_URL}#/initiator/reopened-requests?requestId=${requestItemId}`
-        : APPLICATION_BASE_URL;
+        ? `${getCurrentSiteUrl()
+        }#/initiator/reopened-requests?requestId=${requestItemId}`
+        : getCurrentSiteUrl();
 
 
         let subject = "";

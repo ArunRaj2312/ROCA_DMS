@@ -6,7 +6,7 @@ import { IRequest } from "../components/Dashboard/IDashboard";
 import "@pnp/sp/webs";
 import "@pnp/sp/lists";
 import "@pnp/sp/items";
-
+const REQUEST_LIST = "Requests";
 
 export const getDashboardRequests = async (): Promise<IRequest[]> => {
 
@@ -15,7 +15,7 @@ export const getDashboardRequests = async (): Promise<IRequest[]> => {
         const sp = getSP();
 
         const items = await sp.web.lists
-            .getByTitle("Requests")
+            .getByTitle(REQUEST_LIST)
             .items
             .select(
                 "Id",

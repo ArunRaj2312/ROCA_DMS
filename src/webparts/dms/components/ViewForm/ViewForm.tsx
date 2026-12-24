@@ -258,7 +258,11 @@ const ViewForm: React.FC<IViewFormProps> = ({
     };
 
     useEffect(() => {
-        void loadViewData();
+        if(requestId) {
+            void loadViewData();
+        }else{
+            onClose()
+        }
 
         const fontLink = document.createElement("link");
         fontLink.href =
@@ -438,7 +442,7 @@ const ViewForm: React.FC<IViewFormProps> = ({
 
                                     <InputText
                                         value={formData.VendorFirmName}
-                                        readOnly={true}
+                                        disabled={true}
                                     />
                                 </div>
 
@@ -449,7 +453,7 @@ const ViewForm: React.FC<IViewFormProps> = ({
 
                                     <InputText
                                         value={formData.VendorContactName}
-                                        readOnly={true}
+                                        disabled={true}
                                     />
                                 </div>
 
@@ -476,7 +480,7 @@ const ViewForm: React.FC<IViewFormProps> = ({
 
                                     <InputText
                                         value={formData.VendorEmailID}
-                                        readOnly={true}
+                                        disabled={true}
                                     />
                                 </div>
                             </div>
@@ -494,7 +498,7 @@ const ViewForm: React.FC<IViewFormProps> = ({
 
                                     <InputText
                                         value={formatDate(formData.ContractPeriodStart)}
-                                        readOnly={true}
+                                        disabled={true}
                                     />
                                 </div>
 
@@ -505,7 +509,7 @@ const ViewForm: React.FC<IViewFormProps> = ({
 
                                     <InputText
                                         value={formatDate(formData.ContractPeriodEnd)}
-                                        readOnly={true}
+                                        disabled={true}
                                     />
                                 </div>
 
@@ -516,7 +520,7 @@ const ViewForm: React.FC<IViewFormProps> = ({
 
                                     <InputText
                                         value={formData.Commercial}
-                                        readOnly={true}
+                                        disabled={true}
                                     />
                                 </div>
 

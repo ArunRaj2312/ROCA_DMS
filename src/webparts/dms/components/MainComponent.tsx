@@ -187,7 +187,13 @@ useEffect(() => {
 
   // Close New Request Form
   const handleCloseNewRequest = (): void => {
-    navigate("/initiator/all-requests");
+    navigate( access?.isAdmin
+    ? "/admin/all-requests"
+    : access?.isInitiator
+      ? "/initiator/all-requests"
+      : access?.isManagement
+        ? "/management/all-requests"
+        : "/no-access");
 
     // setShowNewRequestForm(false);
   };

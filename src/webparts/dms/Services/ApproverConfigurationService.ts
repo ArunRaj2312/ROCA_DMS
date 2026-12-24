@@ -1,5 +1,5 @@
 
-import { getSP } from "./initService";
+import { getCurrentSiteUrl, getSP } from "./initService";
 
 import { Web } from "@pnp/sp/webs";
 
@@ -9,15 +9,28 @@ import "@pnp/sp/site-users/web";
 import "@pnp/sp/site-groups/web";
 
 import { IPickerEmployee } from "../components/AppPeoplePicker/AppPeoplePicker";
+import { findEmployeeMasterUrl } from "../../../Shared/constants/Config";
 
 const APPROVER_CONFIG_LIST = "ApproverConfig";
 const PERMISSION_MASTER_LIST = "PermissionMaster";
 
-const remoteSiteUrl =
-    "https://chandrudemo.sharepoint.com/sites/roca";
+
+
 
 // Remote site connection
 const getRemoteWeb = () => {
+
+    // Get the current SharePoint site URL from SPFx context
+    const currentSiteUrl = getCurrentSiteUrl();
+
+    // Identify the remote site based on the current site URL
+    const remoteSiteUrl = findEmployeeMasterUrl(currentSiteUrl);
+
+    if (!remoteSiteUrl) {
+        throw new Error(
+            "Unable to identify the remote SharePoint site."
+        );
+    }
 
     const sp = getSP();
 
