@@ -48,6 +48,7 @@ const MainContent: React.FC = () => {
   );
 
   const [selectedReqId, setSelectedReqId] = useState<number | null>(null);
+  const [returnPath, setReturnPath] = useState<string | null>(null);
 
   // Load user permissions
   useEffect(() => {
@@ -153,8 +154,12 @@ useEffect(() => {
       // Open the exact request in Edit mode.
       setSelectedReqId(requestId);
       setReqFormMode("edit");
+      setReturnPath("/initiator/reopened-requests");
 
-      navigate("/Reqform", { replace: true });
+      navigate("/Reqform", {
+        replace: true,
+        state: { from: "/initiator/reopened-requests" },
+      });
 
     } catch (error) {
       console.error("Unable to open reopened request:", error);
@@ -179,21 +184,38 @@ useEffect(() => {
       return;
     }
 
+    const currentPath = location.pathname;
+    const isFormRoute =
+      currentPath.toLowerCase() === "/reqform" ||
+      currentPath.toLowerCase() === "/viewform";
+    const sourcePath = isFormRoute ? returnPath : currentPath;
+
+    if (sourcePath) {
+      setReturnPath(sourcePath);
+    }
+
     // setShowNewRequestForm(true);
     setSelectedReqId(null);
     setReqFormMode("new");
-    navigate("/Reqform");
+    navigate("/Reqform", {
+      state: sourcePath ? { from: sourcePath } : undefined,
+    });
   };
 
-  // Close New Request Form
+  // Close RequestForm / ViewForm and return to originating dashboard
   const handleCloseNewRequest = (): void => {
-    navigate( access?.isAdmin
-    ? "/admin/all-requests"
-    : access?.isInitiator
-      ? "/initiator/all-requests"
-      : access?.isManagement
-        ? "/management/all-requests"
-        : "/no-access");
+    const fallbackPath = access?.isAdmin
+      ? "/admin/all-requests"
+      : access?.isInitiator
+        ? "/initiator/all-requests"
+        : access?.isManagement
+          ? "/management/all-requests"
+          : "/no-access";
+
+    const stateFrom = (location.state as { from?: string } | null)?.from;
+    const destination = stateFrom || returnPath || fallbackPath;
+
+    navigate(destination);
 
     // setShowNewRequestForm(false);
   };
@@ -221,8 +243,10 @@ useEffect(() => {
       style={{
         display: "flex",
         flexDirection: "column",
-        minHeight: "100vh",
-        margin: "10px",
+        width: "100%",
+        height: "100vh",
+        padding: "10px",
+        boxSizing: "border-box",
       }}
     >
       {/* HEADER: full width at the top */}

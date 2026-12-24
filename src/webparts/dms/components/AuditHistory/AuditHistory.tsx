@@ -1,149 +1,110 @@
-
 import React, { useEffect, useState } from "react";
 
 import {
-    getRequestAuditHistory,
-    IAuditLog
+  getRequestAuditHistory,
+  IAuditLog,
 } from "../../Services/WorkflowService";
 
 import styles from "./AuditHistory.module.scss";
 
 interface IAuditLogProps {
-    requestId: number;
+  requestId: number;
 }
 
 const AuditLog: React.FC<IAuditLogProps> = ({ requestId }) => {
+  const [auditLogs, setAuditLogs] = useState<IAuditLog[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
 
-    const [auditLogs, setAuditLogs] = useState<IAuditLog[]>([]);
-    const [loading, setLoading] = useState<boolean>(false);
+  const loadAuditHistory = async (): Promise<void> => {
+    try {
+      setLoading(true);
 
-    const loadAuditHistory = async (): Promise<void> => {
+      const history = await getRequestAuditHistory(requestId);
 
-        try {
+      setAuditLogs(history || []);
+    } catch (error) {
+      console.error("Error loading audit history:", error);
 
-            setLoading(true);
+      setAuditLogs([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-            const history = await getRequestAuditHistory(requestId);
+  useEffect(() => {
+    if (requestId) {
+      void loadAuditHistory();
+    }
+  }, [requestId]);
 
-            setAuditLogs(history || []);
+  const formatDate = (date: string): string => {
+    if (!date) return "-";
 
-        } catch (error) {
+    const parsedDate = new Date(date);
 
-            console.error("Error loading audit history:", error);
+    if (isNaN(parsedDate.getTime())) return date;
 
-            setAuditLogs([]);
+    return parsedDate.toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
 
-        } finally {
+  return (
+    <div className={styles.auditContainer}>
+      <h3 className={styles.auditTitle}>Audit History</h3>
 
-            setLoading(false);
-        }
-    };
+      {loading ? (
+        <div className={styles.emptyMessage}>Loading audit history...</div>
+      ) : auditLogs.length > 0 ? (
+        <div className={styles.tableWrapper}>
+          <table className={styles.auditTable}>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>User</th>
+                <th>Comments</th>
+                <th>Date</th>
+              </tr>
+            </thead>
 
-    useEffect(() => {
+            <tbody>
+              {auditLogs.map((log) => (
+                <tr key={log.Id} style={{ width: "100%" }}>
+                  <td style={{ width: "15%" }}>
+                    <span className={styles.actionText}>
+                      {log.Action || "-"}
+                    </span>
+                  </td>
 
-        if (requestId) {
-            void loadAuditHistory();
-        }
+                  <td style={{ width: "25%" }}>
+                    <div className={styles.userName}>{log.UserName || "-"}</div>
 
-    }, [requestId]);
+                    {log.UserEmail && (
+                      <small className={styles.userEmail}>
+                        {log.UserEmail}
+                      </small>
+                    )}
+                  </td>
 
-    const formatDate = (date: string): string => {
+                  <td style={{ width: "40%" }}>{log.Comments || "-"}</td>
 
-        if (!date) return "-";
-
-        const parsedDate = new Date(date);
-
-        if (isNaN(parsedDate.getTime())) return date;
-
-        return parsedDate.toLocaleString("en-GB", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-    };
-
-    return (
-        <div className={styles.auditContainer}>
-
-            <h3 className={styles.auditTitle}>
-                Audit History
-            </h3>
-
-            {loading ? (
-
-                <div className={styles.emptyMessage}>
-                    Loading audit history...
-                </div>
-
-            ) : auditLogs.length > 0 ? (
-
-                <div className={styles.tableWrapper}>
-
-                    <table className={styles.auditTable}>
-
-                        <thead>
-                            <tr>
-                                <th>Action</th>
-                                <th>User</th>
-                                <th>Comments</th>
-                                <th>Date</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            {auditLogs.map((log) => (
-
-                                <tr key={log.Id}>
-
-                                    <td>
-                                        <span className={styles.actionText}>
-                                            {log.Action || "-"}
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <div className={styles.userName}>
-                                            {log.UserName || "-"}
-                                        </div>
-
-                                        {log.UserEmail && (
-                                            <small className={styles.userEmail}>
-                                                {log.UserEmail}
-                                            </small>
-                                        )}
-                                    </td>
-
-                                    <td>
-                                        {log.Comments || "-"}
-                                    </td>
-
-                                    <td className={styles.dateColumn}>
-                                        {formatDate(log.Created)}
-                                    </td>
-
-                                </tr>
-
-                            ))}
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            ) : (
-
-                <div className={styles.emptyMessage}>
-                    No audit history available.
-                </div>
-
-            )}
-
+                  <td className={styles.dateColumn} style={{ width: "20%" }}>
+                    {formatDate(log.Created)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-    );
+      ) : (
+        <div className={styles.emptyMessage}>No audit history available.</div>
+      )}
+    </div>
+  );
 };
 
 export default AuditLog;
