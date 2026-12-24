@@ -1,0 +1,841 @@
+/* ================================================================== */
+/* Layout                                                              */
+/* ================================================================== */
+.dashboard {
+    width: 100%;
+    min-height: 100vh;
+    background: #f5f7f9;
+    font-family: 'Poppins' !important;
+    color: #172b45;
+
+    :global(.p-component) {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    :global(.p-button) {
+        font-family: 'Poppins', sans-serif;
+    }
+}
+
+.dashboardContent {
+    margin: 10px;
+    width: 100%;
+    // min-height: 700px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================================================================== */
+/* Toolbar                                                             */
+/* ================================================================== */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+    padding-bottom: 10px;
+    border-bottom: none;
+}
+
+.globalSearch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 205px;
+    flex-shrink: 0;
+
+    > i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        margin: 0;
+        color: #7b8794;
+        font-size: 13px;
+    }
+
+    :global(.p-inputtext) {
+        width: 100%;
+        height: 38px;
+        padding-left: 35px !important;
+        padding-right: 10px;
+        box-sizing: border-box;
+        line-height: normal;
+    }
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+
+    :global(.p-inputtext),
+    :global(.p-dropdown) {
+        height: 38px;
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    :global(.p-inputtext) {
+        width: 205px;
+    }
+
+    :global(.p-dropdown) {
+        width: 175px;
+    }
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Outline buttons: Export CSV + Advanced Filter                       */
+/* Same size, same padding, same hover color                           */
+/* ------------------------------------------------------------------ */
+.exportButton,
+.filters :global(.p-button) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 38px !important;
+    padding: 0 14px !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    border: 1px solid #d1d5db !important;
+    color: #4b5563 !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    :global(.p-button-icon),
+    :global(.p-button-label) {
+        color: #4b5563 !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+    }
+
+    &:hover,
+    &:enabled:hover {
+        background: #f3f4f6 !important;
+        border-color: #9ca3af !important;
+        color: #4b5563 !important;
+    }
+
+    &:focus-visible,
+    &:enabled:focus-visible {
+        border-color: #307a8a !important;
+    }
+}
+
+/* Primary (teal) button in the actions area */
+.actions :global(.p-button:last-child) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 16px !important;
+    border-radius: 9px;
+    background: #307a8a;
+    border: 1px solid #307a8a !important;
+    color: #ffffff;
+    font-size: 12px;
+    white-space: nowrap;
+
+    &:hover,
+    &:enabled:hover {
+        // background: #286a78 !important;
+        border-color: #286a78 !important;
+    }
+}
+
+/* ================================================================== */
+/* Data Table                                                          */
+/* ================================================================== */
+.dataTable {
+    margin-top: 5px;
+    flex: 1;
+    width: 100%;
+    background: #f8f9fa;
+    border-radius: 8px;
+    overflow: hidden;
+
+    :global(.p-datatable-wrapper) {
+        width: 100%;
+        background: #f8f9fa;
+    }
+
+    :global(.p-datatable-table) {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    /* Header */
+    :global(.p-datatable-thead > tr > th) {
+        background: #f1f3f5 !important;
+        color: #52677c;
+        font-size: 12px;
+        font-weight: 600;
+        border-bottom: 1px solid #e0e4e8;
+    }
+
+    /* Body */
+    :global(.p-datatable-tbody > tr) {
+        background: #f8f9fa !important;
+    }
+
+    :global(.p-datatable-tbody > tr > td) {
+        background: transparent;
+        font-size: 12px;
+        font-weight: 400;
+        color: #26374a;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* Tight, equal spacing for every cell */
+    :global(.p-datatable-thead > tr > th),
+    :global(.p-datatable-tbody > tr > td) {
+        padding: 12px 6px;
+        text-align: left;
+        vertical-align: middle;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Keep a little breathing room at the table edges */
+    :global(.p-datatable-thead > tr > th:first-child),
+    :global(.p-datatable-tbody > tr > td:first-child) {
+        padding-left: 14px;
+    }
+
+    :global(.p-datatable-thead > tr > th:last-child),
+    :global(.p-datatable-tbody > tr > td:last-child) {
+        padding-right: 14px;
+    }
+
+    /* Header content is flex, so align with justify-content */
+    :global(.p-datatable-thead > tr > th .p-column-header-content) {
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    /* Checkbox column: narrow */
+    :global(th.p-selection-column),
+    :global(td.p-selection-column) {
+        width: 48px;
+        text-align: center;
+    }
+
+    /* Very light blue row hover */
+    :global(.p-datatable-tbody > tr:not(.p-highlight):hover) {
+        background: #f4f8fd !important;
+    }
+
+    /* Paginator matches the table */
+    :global(.p-paginator) {
+        background: #f8f9fa;
+        border: none;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    /* Small buttons inside the table (View etc.) */
+    :global(.p-button) {
+        border: none !important;
+        padding: 3px 5px !important;
+    }
+}
+
+// .viewButton {
+//     color: #307a8a !important;
+//     font-size: 12px !important;
+//     padding: 3px 5px !important;
+// }
+
+/* Center a column (header + body): <Column className={styles.centerColumn} /> */
+.centerColumn {
+    text-align: center !important;
+
+    :global(.p-column-header-content) {
+        justify-content: center !important;
+    }
+}
+
+/* Fallback: center any body cell that holds the View button */
+.dataTable :global(.p-datatable-tbody > tr > td:has(button)) {
+    text-align: center;
+}
+
+/* ================================================================== */
+/* Advanced Filters                                                    */
+/* ================================================================== */
+.advancedFilters {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    width: 100%;
+    padding: 12px 0 15px;
+    margin-top: 0;
+    background: #ffffff;
+    border: none;
+}
+
+.advancedFilterItem {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+
+    label {
+        font-size: 11px;
+        font-weight: 500;
+        color: #52677c;
+    }
+
+    :global(.p-inputtext),
+    :global(.p-dropdown) {
+        width: 100%;
+        height: 36px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    :global(.p-dropdown-label) {
+        font-size: 12px;
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+}
+
+.filterDropdown {
+    width: 100%;
+
+    :global(.p-dropdown-label) {
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px !important;
+    }
+
+    :global(.p-dropdown-panel) {
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px !important;
+    }
+}
+
+/* ================================================================== */
+/* Misc                                                                */
+/* ================================================================== */
+.error {
+    color: #dc2626;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.selectedInfo {
+    padding: 12px;
+    background: #f0f6f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.footer {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.role {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+
+    :global(.p-button) {
+        font-size: 12px;
+    }
+
+    :global(.p-button:first-of-type) {
+        background: #307a8a;
+        border-color: #307a8a;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Status: plain dot + text, no background / shadow                    */
+/* ------------------------------------------------------------------ */
+.activeStatus,
+.inactiveStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    i {
+        font-size: 7px;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+}
+
+.activeStatus {
+    color: #07875b;
+
+    i {
+        color: #10b981;
+    }
+}
+
+.inactiveStatus {
+    color: #64748b;
+
+    i {
+        color: #94a3b8;
+    }
+}
+
+/* ================================================================== */
+/* Responsive                                                          */
+/* ================================================================== */
+@media screen and (max-width: 1100px) {
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+
+    .actions {
+        width: 100%;
+    }
+
+    .advancedFilters {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .advancedFilters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ================================================================== */
+/* ONE FOCUS STYLE FOR EVERYTHING                                      */
+/* Inputs, search boxes, date fields, dropdowns, buttons               */
+/* Focus = teal border only (no glow ring, no shadow, no outline)      */
+/* Change the color here to restyle all of them at once.               */
+/* ================================================================== */
+
+/* 1. Kill every default ring / shadow / outline */
+:global(.p-inputtext),
+:global(.p-inputtext:enabled:hover),
+:global(.p-inputtext:enabled:focus),
+:global(.p-inputtext:focus),
+:global(.p-dropdown),
+:global(.p-dropdown:hover),
+:global(.p-dropdown:focus),
+:global(.p-dropdown:focus-visible),
+:global(.p-dropdown.p-focus),
+:global(.p-dropdown.p-inputwrapper-focus),
+:global(.p-dropdown:not(.p-disabled):hover),
+:global(.p-dropdown:not(.p-disabled).p-focus),
+:global(.p-dropdown:not(.p-disabled).p-inputwrapper-focus),
+:global(.p-calendar.p-focus .p-inputtext),
+:global(.p-calendar.p-inputwrapper-focus .p-inputtext),
+:global(.p-button),
+:global(.p-button:hover),
+:global(.p-button:focus),
+:global(.p-button:focus-visible),
+:global(.p-button:active),
+:global(.p-button:enabled:hover),
+:global(.p-button:enabled:focus),
+:global(.p-button:enabled:active),
+:global(.p-dropdown .p-dropdown-trigger:focus),
+:global(.p-dropdown .p-dropdown-label:focus),
+:global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:focus) {
+    outline: 0 none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+}
+
+/* 2. Hover on fields: soft grey border (same for every field) */
+:global(.p-inputtext:enabled:hover),
+:global(.p-dropdown:not(.p-disabled):hover) {
+    border-color: #9ca3af !important;
+}
+
+/* 3. Focus on fields: teal border (same for every field) */
+:global(.p-inputtext:enabled:focus),
+:global(.p-inputtext:focus),
+:global(.p-dropdown:focus),
+:global(.p-dropdown.p-focus),
+:global(.p-dropdown.p-inputwrapper-focus),
+:global(.p-dropdown:not(.p-disabled).p-focus),
+:global(.p-dropdown:not(.p-disabled).p-inputwrapper-focus),
+:global(.p-calendar.p-focus .p-inputtext),
+:global(.p-calendar.p-inputwrapper-focus .p-inputtext) {
+    border-color: #307a8a !important;
+}
+
+/* 4. Focus on buttons: same teal border, only when using the keyboard */
+:global(.p-button:focus-visible) {
+    border-color: #307a8a !important;
+}
+
+:global(.p-button-label) {
+    font-weight: 500 !important;
+}
+
+/* ================================================================== */
+/* Dropdown extras                                                     */
+/* ================================================================== */
+
+/* Hide the clear (X) icon and the search header */
+:global(.p-dropdown-clear-icon),
+:global(.p-dropdown-header) {
+    display: none !important;
+}
+
+/* Dropdown options */
+:global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item) {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 12px !important;
+    padding: 9px 12px !important;
+    color: #374151 !important;
+    transition: background-color 0.2s ease;
+}
+
+// /* Option hover */
+// :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover) {
+//     background: #7f8083 !important;
+//     color: #f1f3f6 !important;
+// }
+
+// /* Selected option */
+// :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight) {
+//     background: #e5e7eb !important;
+//     color: #374151 !important;
+// }
+
+// /* Default first dropdown option */
+// :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:first-child) {
+//     background: #7f8083 !important;
+//     color: #f1f3f6 !important;
+// }
+
+
+/* First option - grey only when no other option is hovered */
+:global(.p-dropdown-panel .p-dropdown-items:not(:has(.p-dropdown-item:hover)) .p-dropdown-item:first-child) {
+    background: #7f8083 !important;
+    color: #f1f3f6 !important;
+}
+
+/* All options - normal appearance */
+:global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item) {
+    background: transparent !important;
+    color: #374151 !important;
+       transition: background-color 0.08s ease, color 0.08s ease !important;
+
+}
+
+/* Hovered option */
+:global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:hover) {
+    background: #7f8083 !important;
+    color: #f1f3f6 !important;
+}
+
+
+
+.actionButtons {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.viewButton {
+    color: #307a8a !important;
+}
+
+.editButton {
+    color: #307a8a !important;
+}
+
+
+// .dataTable {
+//     :global(.p-paginator) {
+//         display: flex;
+//         justify-content: flex-end;
+//         align-items: center;
+//         width: 100%;
+//         // padding: 10px 15px;
+//         padding: 0px !important;
+//         border-top: 1px solid #e5e7eb;
+//         font-family: "Poppins", sans-serif;
+//         font-size: 11px !important;
+//     }
+
+//     :global(.p-paginator .p-paginator-current) {
+//         margin-right: 10px;
+//         font-size: 12px;
+//     }
+
+//     :global(.p-paginator .p-dropdown) {
+//         height: 30px;
+//         align-items: center;
+//     }
+// }
+
+
+//calender
+
+.advancedFilterItem {
+    :global(.p-calendar) {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    :global(.p-calendar .p-inputtext) {
+        width: 100%;
+        height: 34px;
+        font-size: 12px;
+        font-family: 'Poppins', sans-serif;
+        border-right: none;
+        border-radius: 6px 0 0 6px;
+    }
+
+    :global(.p-calendar .p-datepicker-trigger) {
+        height: 34px;
+        width: 34px;
+        border-radius: 0 6px 6px 0;
+        background: #ffffff;
+        color: #307a8a;
+        border: 1px solid #ced4da;
+        border-left: none;
+    }
+
+    :global(.p-calendar .p-datepicker-trigger .p-icon) {
+        color: #307a8a;
+        background-color: none !important;
+    }
+
+    :global(.p-calendar .p-datepicker-trigger:hover) {
+        background: #f0f7f8;
+        color: #307a8a;
+    }
+}
+
+
+
+/* Thin scrollbars: dashboard, table and SharePoint page area */
+:global {
+    .p-datatable-wrapper,
+    [data-is-scrollable="true"],
+    html,
+    body {
+        &::-webkit-scrollbar {
+            width: 5px  !important;
+            height: 5px !important;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #b5b5b5;
+            border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+    }
+}
+
+
+
+
+/* Paginator page buttons */
+.dashboard {
+
+     :global(.p-paginator) {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        width: 100%;
+        // padding: 10px 15px;
+        padding: 0px !important;
+        border-top: 1px solid #e5e7eb;
+        font-family: "Poppins", sans-serif;
+        font-size: 11px !important;
+    }
+
+    // Normal pages
+    :global(.p-paginator .p-paginator-pages .p-paginator-page) {
+        min-width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #31798a;
+    }
+
+    // Hover
+    :global(.p-paginator .p-paginator-pages .p-paginator-page:not(.p-highlight):hover) {
+        background: #e8f3f5 !important;
+    }
+
+    // Selected page
+    :global(.p-paginator .p-paginator-pages .p-paginator-page.p-highlight) {
+        background: #31798a !important;
+        border-color: #31798a !important;
+        color: #ffffff !important;
+    }
+
+    :global(.p-paginator .p-dropdown) {
+        width: 65px;
+        height: 30px;
+        align-items: center;
+    }
+
+    :global(.p-paginator .p-dropdown .p-dropdown-label) {
+        padding: 0 8px;
+        font-size: 12px;
+        line-height: 28px;
+    }
+
+    :global(.p-paginator .p-dropdown .p-dropdown-trigger) {
+        width: 24px;
+    }
+}
+
+
+/* ================================================================== */
+/* Toolbar and filter alignment (keep at the bottom of the file)       */
+/* ================================================================== */
+
+/* Stop the card overflowing on the right */
+.dashboardContent {
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Advanced, Reset, Export together on the right */
+.toolbar {
+    justify-content: flex-end;
+}
+
+/* Equal columns, all boxes lined up along the bottom */
+.advancedFilters {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    align-items: end;
+
+    .globalSearch {
+        width: 100%;
+    }
+
+    :global(.p-inputtext),
+    :global(.p-dropdown),
+    :global(.p-calendar),
+    :global(.p-calendar .p-inputtext),
+    :global(.p-calendar .p-datepicker-trigger) {
+        height: 38px !important;
+        box-sizing: border-box;
+        font-size: 12px;
+    }
+
+    :global(.p-inputtext),
+    :global(.p-dropdown),
+    :global(.p-calendar) {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    :global(.p-inputtext),
+    :global(.p-dropdown) {
+        border-radius: 8px;
+    }
+
+    :global(.p-calendar .p-inputtext) {
+        flex: 1;
+        width: 1%;
+        border-radius: 8px 0 0 8px;
+    }
+
+    :global(.p-calendar .p-datepicker-trigger) {
+        flex-shrink: 0;
+        border-radius: 0 8px 8px 0;
+    }
+
+    /* Text inside dropdowns: vertically centred */
+    :global(.p-dropdown) {
+        display: flex;
+        align-items: center;
+    }
+
+    :global(.p-dropdown .p-dropdown-label) {
+        padding: 0 10px;
+        font-size: 12px !important;
+    }
+}
+
+/* Dropdown text and placeholder: vertically centred */
+.advancedFilters {
+    :global(.p-dropdown .p-dropdown-label) {
+        display: flex !important;
+        align-items: center !important;
+        align-self: stretch;
+        height: 100%;
+        padding: 0 10px !important;
+        line-height: normal !important;
+    }
+}
+
+
+
+/* Icon-only buttons: Advanced filter and Reset */
+.actions .iconButton {
+    width: 38px;
+    padding: 0 !important;
+ 
+    :global(.p-button-label) {
+        display: none;
+    }
+ 
+    :global(.p-button-icon) {
+        margin: 0;
+    }
+}
+ 
+/* Filter button while the filters are open */
+.actions .iconButton.activeButton,
+.actions .iconButton.activeButton:enabled:hover {
+    background: #31798a !important;
+    border-color: #31798a !important;
+ 
+    :global(.p-button-icon) {
+        color: #ffffff !important;
+    }
+}
+ 

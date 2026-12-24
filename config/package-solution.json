@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "roca-dms-client-side-solution",
+    "id": "7912996b-b304-4bf4-beaf-a6cae0c94ec0",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.23.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "rocaDms description"
+      },
+      "longDescription": {
+        "default": "rocaDms description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "roca-dms Feature",
+        "description": "The feature that activates elements of the roca-dms solution.",
+        "id": "194b7cbc-0bb1-465e-bb3e-fabbb7182559",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/roca-dms.sppkg"
+  }
+}

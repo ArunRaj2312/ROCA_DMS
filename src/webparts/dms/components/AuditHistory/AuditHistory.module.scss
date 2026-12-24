@@ -1,0 +1,161 @@
+
+.auditContainer {
+    width: 100%;
+    margin-top: 15px;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    color: #333;
+}
+
+// Header
+
+.auditHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.auditTitle {
+    font-size: 12px;
+    font-weight: 500;
+    color: #34445a;
+    margin: 5px;
+}
+
+// Table Wrapper
+
+.tableWrapper {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e6e9ec;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+// Audit Table
+
+.auditTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+
+    th {
+        background: #307a8a;
+        color: #ffffff;
+        padding: 11px 14px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        border-bottom: 1px solid #307a8a;
+    }
+
+    td {
+        padding: 11px 14px;
+        border-bottom: 1px solid #edf0f2;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 400;
+        vertical-align: middle;
+        line-height: 1.6;
+    }
+
+    tbody tr {
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: #f5fafb;
+        }
+
+        &:last-child td {
+            border-bottom: none;
+        }
+    }
+
+    small {
+        display: block;
+        color: #8492a5;
+        font-size: 10px;
+        margin-top: 3px;
+        word-break: break-word;
+    }
+}
+
+// Action
+
+.actionText {
+    color: #307a8a;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+// User
+
+.userName {
+    color: #333;
+    font-weight: 500;
+}
+
+.userEmail {
+    color: #8492a5;
+    font-size: 10px;
+}
+
+// Comments
+
+.comments {
+    color: #475569;
+    min-width: 150px;
+    max-width: 300px;
+    overflow-wrap: anywhere;
+}
+
+// Date
+
+.dateColumn {
+    white-space: nowrap;
+    color: #64748b;
+    font-size: 11px;
+}
+
+// Empty / Loading Message
+
+.emptyMessage {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e6e9ec;
+    border-radius: 6px;
+    text-align: center;
+    color: #8492a5;
+    font-size: 12px;
+}
+
+// Responsive
+
+@media screen and (max-width: 600px) {
+
+    .auditContainer {
+        margin-top: 12px;
+    }
+
+    .auditHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .tableWrapper {
+        overflow-x: auto;
+    }
+
+    .auditTable {
+        min-width: 650px;
+
+        th,
+        td {
+            padding: 9px 10px;
+        }
+    }
+}

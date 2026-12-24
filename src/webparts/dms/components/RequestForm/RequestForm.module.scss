@@ -1,0 +1,1369 @@
+$teal: #367f8c;
+$teal-dark: #286d79;
+$focus: #307a8a; // same focus color as the dashboard page
+$border: #e3e8ed;
+$field-border: #ced4da;
+$text: #26364a;
+$muted: #8492a5;
+
+.requestForm {
+    width: 100%;
+    height: 81vh;
+    padding: 12px 16px;
+    background: #f5f7f9;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: $text;
+    box-sizing: border-box;
+    // overflow-y: auto;
+    // overflow-x: hidden;
+    overflow: auto;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    // ---------- PrimeReact: Poppins 12px, compact ----------
+    :global(.p-component),
+    :global(.p-inputtext),
+    :global(.p-dropdown-label),
+    :global(.p-multiselect-label),
+    :global(.p-dropdown-item),
+    :global(.p-multiselect-item),
+    :global(.p-button),
+    :global(.p-button-label) {
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+    }
+
+    :global(.p-inputtext),
+    :global(.p-dropdown),
+    :global(.p-multiselect),
+    :global(.p-calendar),
+    :global(.p-inputnumber) {
+        width: 100%;
+    }
+
+    :global(.p-inputtext),
+    :global(.p-dropdown),
+    :global(.p-multiselect),
+    :global(.p-inputnumber-input) {
+        height: 32px;
+        border-radius: 6px;
+    }
+
+    :global(.p-inputtext) {
+        padding: 0 10px;
+    }
+
+    :global(.p-dropdown),
+    :global(.p-multiselect) {
+        display: flex;
+        align-items: center;
+    }
+
+    :global(.p-dropdown-label),
+    :global(.p-multiselect-label) {
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        line-height: 30px;
+    }
+
+    :global(.p-dropdown-trigger),
+    :global(.p-multiselect-trigger) {
+        width: 28px;
+    }
+
+    :global(.p-multiselect-token) {
+        padding: 0 6px;
+        margin: 0 4px 0 0;
+        font-size: 11px;
+    }
+
+    :global(.p-inputtext::placeholder),
+    :global(.p-dropdown-label.p-placeholder),
+    :global(.p-multiselect-label.p-placeholder) {
+        color: #98a3b5;
+    }
+
+    :global(.p-calendar .p-inputtext) {
+        height: 32px;
+    }
+
+    // ---------- Calendar: icon sits inside the field, no background ----------
+    :global(.p-calendar) {
+        display: inline-flex;
+        position: relative;
+    }
+
+    :global(.p-calendar-w-btn .p-inputtext) {
+        padding-right: 34px;
+        border-radius: 6px !important;
+    }
+
+    :global(.p-calendar-w-btn .p-datepicker-trigger),
+    :global(.p-calendar-w-btn .p-datepicker-trigger:enabled:hover),
+    :global(.p-calendar-w-btn .p-datepicker-trigger:enabled:focus),
+    :global(.p-calendar-w-btn .p-datepicker-trigger:enabled:active) {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        width: 32px;
+        height: 32px;
+        margin: 0;
+        padding: 0;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #6b7280 !important;
+        border-radius: 0 6px 6px 0;
+    }
+
+    :global(.p-calendar-w-btn .p-datepicker-trigger .p-button-icon) {
+        font-size: 13px;
+        color: #6b7280 !important;
+    }
+
+    :global(.p-inputnumber-input) {
+        width: 100%;
+    }
+
+    // ---------- Native <select> (e.g. Nature of the Service) ----------
+    // Styled to look like the PrimeReact dropdowns.
+    // Note: the opened option list of a native select is drawn by the browser
+    // and cannot be styled. Use PrimeReact <Dropdown> for an identical panel.
+    select {
+        width: 100%;
+        height: 32px;
+        padding: 0 30px 0 10px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        color: $text;
+        cursor: pointer;
+        background-color: #ffffff;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 12px;
+        border: 1px solid $field-border;
+        border-radius: 6px;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        outline: none;
+        box-shadow: none;
+
+        &:hover {
+            border-color: #9ca3af;
+        }
+
+        &:focus,
+        &:focus-visible {
+            border-color: $focus;
+            outline: none;
+            box-shadow: none;
+        }
+
+        // placeholder look when the empty option is selected
+        &:has(option[value='']:checked) {
+            color: #98a3b5;
+        }
+
+        option {
+            color: $text;
+        }
+    }
+
+    // ---------- People picker (Process Owner) ----------
+    // PrimeReact AutoComplete: same height / radius / font as the other fields
+    :global(.p-autocomplete) {
+        width: 100%;
+        display: flex;
+    }
+
+    :global(.p-autocomplete .p-autocomplete-input) {
+        width: 100%;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 6px;
+    }
+
+    :global(.p-autocomplete-dropdown) {
+        width: 32px;
+        height: 32px;
+    }
+
+    // Multiple mode (chips inside the box)
+    :global(.p-autocomplete-multiple-container) {
+        width: 100%;
+        min-height: 32px;
+        padding: 2px 6px;
+        gap: 4px;
+        align-items: center;
+        border-radius: 6px;
+    }
+
+    :global(.p-autocomplete-multiple-container .p-autocomplete-input-token) {
+        flex: 1;
+        min-width: 80px;
+        margin: 0;
+        padding: 0;
+    }
+
+    :global(.p-autocomplete-multiple-container .p-autocomplete-input-token input) {
+        width: 100%;
+        height: 24px;
+        padding: 0 4px;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        font-size: 12px;
+    }
+
+    :global(.p-autocomplete-token) {
+        margin: 0;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+}
+
+// Custom people picker (use className={styles.peoplePicker} on its wrapper)
+.peoplePicker {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    min-height: 32px;
+    padding: 2px 8px;
+    background: #ffffff;
+    border: 1px solid $field-border;
+    border-radius: 6px;
+    font-size: 12px;
+
+    &:hover {
+        border-color: #9ca3af;
+    }
+
+    // &:focus-within {
+    //     border-color: $focus;
+    // }
+
+    input {
+        flex: 1;
+        min-width: 80px;
+        height: 26px;
+        padding: 0 4px;
+        border: none;
+        outline: none;
+        box-shadow: none;
+        background: transparent;
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+    }
+}
+
+// ---------- Card ----------
+.card {
+    background: #ffffff;
+    border: 1px solid $border;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cardHeader {
+    padding: 10px 20px;
+    border-bottom: 1px solid #edf0f2;
+
+    h2 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #172b45;
+    }
+}
+
+.cardBody {
+    padding: 4px 20px 10px;
+}
+
+// ---------- Sections ----------
+.sectionTitle {
+    margin: 10px 0 8px;
+    padding-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $teal;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.sectionTitleRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0 8px;
+    border-bottom: 1px solid #edf0f2;
+
+    .sectionTitle {
+        flex: 1;
+        margin: 0;
+        padding-bottom: 4px;
+        border-bottom: none;
+    }
+
+    .hint {
+        padding-bottom: 4px;
+        font-size: 11px;
+        color: $muted;
+    }
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 8px;
+}
+
+.formField {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.span2 {
+    grid-column: span 2;
+}
+
+.labelRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 20px; // every label row has the same height, so all fields line up
+
+    label {
+        font-size: 12px;
+        font-weight: 500;
+        color: #34445a;
+
+        span {
+            color: #dc5353;
+        }
+    }
+
+    em {
+        font-style: normal;
+        font-size: 11px;
+        color: $muted;
+    }
+}
+
+// ---------- Prefix inputs (+91 / ₹) ----------
+.prefixGroup {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+
+    .prefix {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        padding: 0 8px;
+        height: 32px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #34445a;
+        background: #f5f7f9;
+        border: 1px solid $field-border;
+        border-right: none;
+        border-radius: 6px 0 0 6px;
+    }
+
+    // prefix box follows the focus color of its input
+    &:focus-within .prefix {
+        border-color: $focus;
+    }
+
+    :global(.p-inputnumber) {
+        flex: 1;
+        min-width: 0;
+    }
+
+    :global(.p-inputtext) {
+        flex: 1;
+        min-width: 0;
+        border-radius: 0 6px 6px 0;
+    }
+
+    :global(.p-inputnumber-input) {
+        border-radius: 0 6px 6px 0;
+    }
+}
+
+// ---------- Error ----------
+// .errorMessage {
+//     display: flex;
+//     align-items: center;
+//     gap: 6px;
+//     margin: 8px 0 0;
+//     padding: 6px 10px;
+//     border-radius: 6px;
+//     background: #fff0f0;
+//     color: #c03939;
+//     font-size: 11px;
+// }
+
+// ---------- Attachments ----------
+.uploadArea {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px dashed $teal;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &.dragOver {
+        background: #edf7f7;
+    }
+}
+
+.uploadIcon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #edf7f7;
+    color: $teal;
+    font-size: 14px;
+}
+
+.uploadText {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    strong {
+        font-size: 12px;
+        font-weight: 500;
+        color: $text;
+    }
+
+    small {
+        font-size: 11px;
+        color: #96a1b1;
+    }
+}
+
+.browseBtn {
+    height: 30px;
+    white-space: nowrap;
+    color: $text;
+    border-color: $border;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    // light hover effect
+    &:hover,
+    &:enabled:hover {
+        background: #f3f4f6 !important;
+        border-color: #9ca3af !important;
+        color: $text !important;
+    }
+}
+
+.fileList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.fileChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 240px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #edf7f7;
+    color: $teal;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    button {
+        display: inline-flex;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-size: 9px;
+    }
+
+    i {
+        color: $teal;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+
+    a {
+        color: $teal;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+// ---------- Actions ----------
+.formActions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 20px;
+    border-top: 1px solid #e6e9ed;
+    background: #fbfcfd;
+
+    :global(.p-button) {
+        height: 32px;
+        font-size: 12px;
+        border-radius: 6px;
+    }
+
+    :global(.p-button:not(.p-button-outlined)) {
+        background: $teal;
+        border-color: $teal;
+
+        &:hover {
+            background: $teal-dark;
+            border-color: $teal-dark;
+        }
+    }
+}
+
+// ---------- Responsive ----------
+@media screen and (max-width: 900px) {
+    .formGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .span2 {
+        grid-column: span 2;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .requestForm {
+        padding: 8px;
+    }
+
+    .cardHeader,
+    .cardBody,
+    .formActions {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .span2 {
+        grid-column: span 1;
+    }
+
+    .uploadArea {
+        flex-wrap: wrap;
+    }
+}
+
+// ---------- Toast ----------
+:global(.p-toast) {
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+}
+
+:global(.p-toast .p-toast-message) {
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+:global(.p-toast .p-toast-summary),
+:global(.p-toast .p-toast-detail) {
+    font-size: 12px;
+}
+
+// ====================================================================
+// Everything below is global PrimeReact styling (dropdown panels open in
+// <body>), so it is scoped to the request form page only. It applies only
+// while a .requestForm element is on the page, so the dashboard is untouched.
+// ====================================================================
+:global(body:has([class*='requestForm'])) {
+    // ====================================================================
+    // ONE FOCUS STYLE FOR EVERYTHING (same as the dashboard page)
+    // Focus = teal border only. No glow ring, no shadow, no outline.
+    // ====================================================================
+
+    // 1. Remove every default ring / shadow / outline
+    :global(.p-inputtext),
+    :global(.p-inputtext:enabled:hover),
+    :global(.p-inputtext:enabled:focus),
+    :global(.p-inputtext:focus),
+    :global(.p-dropdown),
+    :global(.p-dropdown:hover),
+    :global(.p-dropdown:focus),
+    :global(.p-dropdown:focus-visible),
+    :global(.p-dropdown.p-focus),
+    :global(.p-dropdown.p-inputwrapper-focus),
+    :global(.p-dropdown:not(.p-disabled):hover),
+    :global(.p-dropdown:not(.p-disabled).p-focus),
+    :global(.p-dropdown:not(.p-disabled).p-inputwrapper-focus),
+    :global(.p-multiselect),
+    :global(.p-multiselect:hover),
+    :global(.p-multiselect:focus),
+    :global(.p-multiselect.p-focus),
+    :global(.p-multiselect:not(.p-disabled):hover),
+    :global(.p-multiselect:not(.p-disabled).p-focus),
+    :global(.p-calendar.p-focus .p-inputtext),
+    :global(.p-calendar.p-inputwrapper-focus .p-inputtext),
+    :global(.p-inputnumber-input:enabled:focus),
+    :global(.p-autocomplete-multiple-container),
+    :global(.p-autocomplete-multiple-container:not(.p-disabled):hover),
+    :global(.p-autocomplete-multiple-container:not(.p-disabled).p-focus),
+    :global(.p-button),
+    :global(.p-button:hover),
+    :global(.p-button:focus),
+    :global(.p-button:focus-visible),
+    :global(.p-button:active),
+    :global(.p-button:enabled:hover),
+    :global(.p-button:enabled:focus),
+    :global(.p-button:enabled:active),
+    :global(.p-dropdown .p-dropdown-trigger:focus),
+    :global(.p-dropdown .p-dropdown-label:focus),
+    :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:focus),
+    :global(.p-multiselect-panel .p-multiselect-items .p-multiselect-item:focus),
+    :global(.p-checkbox .p-checkbox-box.p-focus) {
+        outline: 0 none !important;
+        outline-offset: 0 !important;
+        box-shadow: none !important;
+    }
+
+    // 2. Hover on fields: soft grey border
+    :global(.p-inputtext:enabled:hover),
+    :global(.p-dropdown:not(.p-disabled):hover),
+    :global(.p-multiselect:not(.p-disabled):hover),
+    :global(.p-autocomplete-multiple-container:not(.p-disabled):hover) {
+        border-color: #9ca3af !important;
+    }
+
+    // 3. Focus on fields: teal border
+    :global(.p-inputtext:enabled:focus),
+    :global(.p-inputtext:focus),
+    :global(.p-dropdown:focus),
+    :global(.p-dropdown.p-focus),
+    :global(.p-dropdown.p-inputwrapper-focus),
+    :global(.p-dropdown:not(.p-disabled).p-focus),
+    :global(.p-dropdown:not(.p-disabled).p-inputwrapper-focus),
+    :global(.p-multiselect:focus),
+    :global(.p-multiselect.p-focus),
+    :global(.p-multiselect:not(.p-disabled).p-focus),
+    :global(.p-calendar.p-focus .p-inputtext),
+    :global(.p-calendar.p-inputwrapper-focus .p-inputtext),
+    :global(.p-autocomplete-multiple-container:not(.p-disabled).p-focus),
+    :global(.p-autocomplete.p-inputwrapper-focus .p-autocomplete-multiple-container) {
+        border-color: $focus !important;
+    }
+
+    // 4. Focus on buttons: same teal border, only with the keyboard
+    :global(.p-button:focus-visible) {
+        border-color: $focus !important;
+    }
+
+    // ====================================================================
+    // DROPDOWN / MULTISELECT PANELS
+    // Panels open in <body>, so these must be global (not inside .requestForm)
+    // ====================================================================
+
+    // Panel container (same look for every dropdown / multiselect)
+    :global(.p-dropdown-panel),
+    :global(.p-multiselect-panel) {
+        border: 1px solid $border;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 6px 16px rgba(23, 43, 69, 0.08);
+    }
+
+    // Checkboxes in the multiselect: teal when checked, no focus ring
+    :global(.p-multiselect-panel .p-checkbox .p-checkbox-box.p-highlight),
+    :global(.p-checkbox .p-checkbox-box.p-highlight) {
+        background: $teal;
+        border-color: $teal;
+    }
+
+    // Outlined buttons (Cancel etc.): same light hover as Browse Files
+    :global(.p-button.p-button-outlined:enabled:hover) {
+        background: #f3f4f6 !important;
+        border-color: #9ca3af !important;
+        color: $text !important;
+    }
+
+    // Panel items
+    :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item),
+    :global(.p-multiselect-panel .p-multiselect-items .p-multiselect-item) {
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        padding: 9px 12px;
+        color: #374151;
+        transition: background-color 0.2s ease;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover),
+    :global(.p-multiselect-panel .p-multiselect-items .p-multiselect-item:not(.p-highlight):not(.p-disabled):hover) {
+        background: #eeeeee;
+        color: #374151;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight),
+    :global(.p-multiselect-panel .p-multiselect-items .p-multiselect-item.p-highlight) {
+        background: #e5e7eb;
+        color: #374151;
+    }
+
+    // Search header: icon BEFORE the search box, everything aligned
+    :global(.p-dropdown-panel .p-dropdown-header),
+    :global(.p-multiselect-panel .p-multiselect-header) {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        padding: 0 12px;
+        height: 40px;
+        box-sizing: border-box;
+        background: #ffffff;
+        border-bottom: 1px solid #edf0f2;
+        transition: border-color 0.2s ease;
+    }
+
+    // the divider under the search turns teal while typing (same focus color)
+    :global(.p-dropdown-panel .p-dropdown-header:focus-within),
+    :global(.p-multiselect-panel .p-multiselect-header:focus-within) {
+        border-bottom-color: $focus;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-header .p-dropdown-filter-container),
+    :global(.p-multiselect-panel .p-multiselect-header .p-multiselect-filter-container) {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+    }
+
+    // Location multiselect: no checkbox in the search header
+    // (the checkboxes next to each option stay)
+    :global(.p-multiselect-panel .p-multiselect-header .p-checkbox),
+    :global(.p-multiselect-panel .p-multiselect-header .p-multiselect-select-all),
+    :global(.p-multiselect-panel .p-multiselect-header .p-multiselect-select-all-checkbox) {
+        display: none !important;
+    }
+
+    // the close (x) button in the header: same height, vertically centered
+    :global(.p-multiselect-panel .p-multiselect-header .p-multiselect-close) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    // the search input: room on the left for the icon
+    :global(.p-dropdown-panel .p-dropdown-header .p-dropdown-filter),
+    :global(.p-multiselect-panel .p-multiselect-header .p-multiselect-filter) {
+        display: block !important;
+        width: 100%;
+        height: 100%;
+        margin: 0 !important;
+        padding: 0 6px 0 24px !important;
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        line-height: normal;
+        box-sizing: border-box;
+        box-shadow: none !important;
+        border: none !important; // borderless search row
+        border-radius: 0;
+        background: transparent !important;
+    }
+
+    // the search icon: moved from the right to the left, centered vertically
+    :global(.p-dropdown-panel .p-dropdown-header .p-dropdown-filter-icon),
+    :global(.p-multiselect-panel .p-multiselect-header .p-multiselect-filter-icon) {
+        position: absolute;
+        left: 0 !important; // icon left edge lines up with the option text below
+        right: auto !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        margin: auto 0 !important; // centered vertically in the 40px row
+        transform: none !important;
+        display: block;
+        font-size: 12px;
+        line-height: 1;
+        width: 12px;
+        height: 12px;
+        color: $muted;
+        pointer-events: none;
+    }
+
+    // Search box focus = same teal focus as everything else
+    :global(.p-dropdown-panel .p-dropdown-header .p-dropdown-filter:focus),
+    :global(.p-multiselect-panel .p-multiselect-header .p-multiselect-filter:focus) {
+        border: none !important;
+        box-shadow: none !important;
+        outline: 0 none !important;
+    }
+
+    // Empty-result text
+    :global(.p-dropdown-panel .p-dropdown-empty-message),
+    :global(.p-multiselect-panel .p-multiselect-empty-message) {
+        padding: 9px 12px;
+        font-size: 12px;
+        color: $muted;
+    }
+
+    // People picker suggestion list (AutoComplete)
+    :global(.p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item) {
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        padding: 9px 12px;
+        color: #374151;
+    }
+
+    :global(.p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item:hover),
+    :global(.p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item.p-highlight) {
+        background: #eeeeee;
+        color: #374151;
+    }
+
+}
+
+
+// ---------- Process Owner People Picker ----------
+
+.peoplePickerWrapper {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    display: flex;
+    align-items: center;
+
+    :global(.ms-BasePicker) {
+        width: 100%;
+        min-width: 0;
+    }
+
+    :global(.ms-BasePicker-text) {
+        width: 100%;
+        min-height: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        border: 1px solid $field-border;
+        border-radius: 6px;
+        padding: 0 8px;
+        box-shadow: none;
+    }
+
+    :global(.ms-BasePicker-text:hover) {
+        border-color: #9ca3af;
+    }
+
+    :global(.ms-BasePicker-text:focus-within) {
+        // border-color: $focus;
+        box-shadow: none;
+    }
+
+    :global(.ms-BasePicker-input) {
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+    }
+}
+
+
+:global(.input-263){
+    border-color: none !important;
+}
+
+
+
+.hasMultiple {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pickerLabel {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.infoTooltip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  cursor: pointer;
+  color: #307a8a;
+  font-size: 13px;
+}
+
+.errorMessage {
+  display: block;
+  margin-top: 4px;
+  color: #d32f2f;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.auditSection {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* Ensure the form and its content can scroll */
+.requestForm {
+    position: relative;
+    max-height: 100vh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* Keep footer actions visible after scrolling */
+.formActions {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+
+
+// ---------- PrimeReact Dropdown Clear Icon ----------
+
+:global(.p-dropdown.p-dropdown-clearable) {
+    position: relative;
+}
+
+:global(.p-dropdown.p-dropdown-clearable .p-dropdown-clear-icon) {
+    display: block !important;
+    position: absolute !important;
+    right: 32px !important;
+    top: 50% !important;
+    // transform: translateY(-50%) !important;
+    color: #8492a5 !important;
+    font-size: 12px !important;
+    cursor: pointer;
+    z-index: 3;
+}
+
+:global(.p-dropdown.p-dropdown-clearable .p-dropdown-clear-icon:hover) {
+    color: #367f8c !important;
+}
+
+
+
+
+/* Calendar - Compact Theme */
+// .requestForm {
+//     :global(.p-calendar) {
+//         width: 100%;
+//         font-family: 'Poppins', sans-serif;
+//     }
+
+//     :global(.p-calendar .p-inputtext) {
+//         height: 34px;
+//         font-size: 12px;
+//         font-family: 'Poppins', sans-serif;
+//         padding: 7px 10px;
+//         border: 1px solid #ced4da;
+//         border-radius: 5px;
+//     }
+
+//     :global(.p-calendar .p-inputtext:focus) {
+//         border-color: #307a8a;
+//         box-shadow: 0 0 0 2px rgba(48, 122, 138, 0.12);
+//     }
+
+//     :global(.p-calendar .p-datepicker-trigger) {
+//         width: 34px;
+//         background: #307a8a;
+//         border: 1px solid #307a8a;
+//         color: #ffffff;
+//     }
+
+//     :global(.p-calendar .p-datepicker-trigger:hover) {
+//         background: #256573;
+//         border-color: #256573;
+//     }
+
+//     /* Calendar popup */
+//     :global(.p-datepicker) {
+//         font-family: 'Poppins', sans-serif;
+//         font-size: 11px;
+//         // padding: 8px;
+//         border-radius: 8px;
+//     }
+
+    
+
+//     :global(.p-datepicker table) {
+//         font-size: 0.8rem !important;
+//         // margin: 5px 0;
+//     }
+
+//     :global(.p-datepicker table td ) {
+//         padding:0px !important ;
+//     }
+//     :global(.p-datepicker table td > span) {
+//         width: 28px;
+//         height: 28px;
+//         font-size: 11px;
+//         border-radius: 5px;
+//     }
+
+//     :global(.p-datepicker table td > span.p-highlight) {
+//         background: #307a8a;
+//         color: #ffffff;
+//     }
+
+//     :global(.p-datepicker table td > span:focus) {
+//         box-shadow: 0 0 0 2px rgba(48, 122, 138, 0.2);
+//     }
+
+//     :global(.p-datepicker .p-datepicker-title button) {
+//         font-size: 8px;
+//         color: #307a8a;
+//     }
+
+//     :global(.p-datepicker .p-datepicker-prev),
+//     :global(.p-datepicker .p-datepicker-next) {
+//         width: 28px;
+//         height: 28px;
+//         color: #307a8a;
+//     }
+// }
+
+
+
+/* MultiSelect - selected box and chips */
+/* MultiSelect - compact chips, outer box unchanged */
+/* MultiSelect dropdown list - OUTSIDE .requestForm */
+:global(.dmsMultiPanel) {
+
+    // Same size before and after clicking
+    :global(.p-checkbox),
+    :global(.p-checkbox-box) {
+        width: 15px !important;
+        height: 15px !important;
+        border-radius: 4px !important;
+    }
+
+    :global(.p-checkbox-box) {
+        border: 1px solid #b8c9cc !important;
+        box-shadow: none !important; // removes the focus ring
+    }
+
+    :global(.p-checkbox:hover .p-checkbox-box) {
+        border-color: #307a8a !important;
+    }
+
+    // Checked, including while hovered or focused
+    :global(.p-multiselect-item.p-highlight .p-checkbox-box),
+    :global(.p-checkbox.p-highlight .p-checkbox-box),
+    :global(.p-checkbox-box.p-highlight) {
+        background: #307a8a !important;
+        border-color: #307a8a !important;
+    }
+
+    :global(.p-checkbox-icon) {
+        width: 9px !important;
+        height: 9px !important;
+        font-size: 9px !important;
+        color: #ffffff !important;
+    }
+
+    :global(.p-multiselect-item.p-highlight) {
+        background: rgba(48, 122, 138, 0.10) !important;
+        color: #307a8a !important;
+    }
+
+
+    
+}
+
+
+//  calendar
+
+.calendarContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+ 
+.label {
+  font-size: 14px;
+  // font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+ 
+  .required {
+    color: #ef4444;
+    margin-left: 2px;
+  }
+}
+ 
+.calendarWrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  :global(.p-calendar) {
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+ 
+    &:hover {
+      border-color: #495057 !important;
+    }
+    :global(.p-calendar):not(:global(.p-disabled)) {
+      &:hover {
+        border-color: #ced4da !important;
+      }
+    }
+  }
+  :global(.p-button) {
+    width: 2.5rem !important;
+  }
+}
+ 
+.calendarIcon {
+  position: absolute;
+  left: 14px;
+  color: #a0a0a0;
+  font-size: 15px;
+  z-index: 10;
+  pointer-events: none;
+}
+ 
+.calendar {
+  width: 100%;
+ 
+  :global(.p-inputtext) {
+    width: 100%;
+    border-radius: 4px;
+    border: none;
+    background: #ffffff;
+    padding: 10px 14px 10px 10px; // Padding on left for icon
+    font-size: 14px;
+    color: #4b5563;
+    font-weight: 400;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+    cursor: pointer;
+    height: 39px;
+ 
+    &:hover {
+      border-color: #d1d5db !important;
+    }
+ 
+    &:focus {
+      outline: none;
+      border-color: #d1d5db !important;
+      box-shadow: 0 0 0 3px rgba(229, 231, 235, 0.3) !important;
+    }
+  }
+  &:global(.p-disabled),
+  &:global(.p-disabled) :global(.p-inputtext) {
+    background: #f6f6f6 !important;
+    background-color: #f6f6f6 !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    border-color: #ced4da !important;
+    pointer-events: none;
+  }
+ 
+  &:global(.p-readonly) {
+    pointer-events: none;
+    cursor: default;
+ 
+    :global(.p-inputtext) {
+      cursor: default;
+    }
+  }
+ 
+  &.p-invalid :global(.p-inputtext) {
+    border-color: #ef4444 !important;
+  }
+}
+ 
+.errorMessage {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 4px;
+}
+// ── Dropdown Panel Global Resets ──
+:global(.p-datepicker) {
+  background: #ffffff;
+  border: 1px solid #edf2f7;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  margin-top: 8px;
+ 
+  &:not(.p-datepicker-inline) {
+    border: none;
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+ 
+  :global(.p-datepicker-header) {
+    padding: 0 0 12px 0;
+    margin-bottom: 8px;
+    background: transparent;
+    border-bottom: 1px solid #f7fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+ 
+    :global(.p-datepicker-title) {
+      margin: 0;
+      line-height: normal;
+ 
+      .p-datepicker-month,
+      .p-datepicker-year {
+        font-weight: 700;
+        color: #1a202c;
+        font-size: 15px;
+        transition: color 0.2s;
+ 
+        &:hover {
+          color: #307a8a;
+        }
+      }
+    }
+ 
+    button {
+    //   width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 8px;
+      color: #718096;
+      background: transparent;
+      border: none;
+      transition: all 0.2s;
+ 
+      &:hover {
+        background: #f7fafc;
+        color: #307a8a;
+      }
+ 
+      &:focus {
+        box-shadow: none;
+      }
+    }
+  }
+ 
+  table {
+    font-size: 14px;
+    margin: 0;
+ 
+    th {
+      padding: 8px;
+      font-weight: 600;
+      color: #a0aec0;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+ 
+    td {
+      padding: 2px;
+ 
+      > span {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4a5568;
+        font-weight: 500;
+        transition: all 0.2s;
+ 
+        &:not(.p-highlight):not(.p-disabled):hover {
+          background: #f7fafc;
+          color: #307a8a;
+        }
+ 
+        &.p-highlight {
+          background: #307a8a;
+          color: #ffffff;
+          box-shadow: 0 4px 6px -1px #307a8a;
+        }
+      }
+    }
+  }
+}
+ 
+:global(.p-datepicker td > span.p-disabled) {
+  background: #f3f4f6 !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+ 
+:global(.p-datepicker td > span.p-highlight) {
+  background: #307a8a;
+  color: #fff;
+}
+:global(.p-datepicker td > span.p-datepicker-today) {
+  background: #eef2ff;
+  color: #307a8a;
+  font-weight: 700;
+}

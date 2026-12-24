@@ -1,0 +1,551 @@
+.rolesContainer {
+    width: 100%;
+    min-height: 100%;
+    padding: 20px;
+    background: #f7f8fa;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    color: #333;
+}
+
+// Header
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.titleSection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    i {
+        font-size: 18px;
+        color: #307a8a;
+    }
+
+    h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0;
+        color: #263238;
+    }
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+   
+}
+
+.p-input-icon-left{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+   
+}
+.pi{
+    font-size: rem;
+}
+
+
+.searchContainer {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 220px;
+    height: 38px;
+
+    .searchIcon {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        // font-size: 0.875rem;
+                font-size: 12px;
+
+        color: #6b7280;
+        margin-top: 0;
+    }
+}
+
+.searchInput {
+    width: 100%;
+    height: 38px;
+    padding-left: 2.25rem !important;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+// Search
+
+// .searchInput {
+//     width: 220px;
+//     height: 36px;
+//     font-family: "Poppins", sans-serif;
+//     font-size: 12px;
+//     border-radius: 5px;
+// }
+
+// Add New Button
+
+.addNewButton {
+    background: #307a8a !important;
+    border: 1px solid #307a8a !important;
+    border-radius: 5px !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 12px !important;
+    padding: 9px 14px !important;
+
+    &:hover {
+        background: #256675 !important;
+        border-color: #256675 !important;
+    }
+}
+
+// Roles List
+
+.rolesList {
+    background: #ffffff;
+    border: 1px solid #e6e9ec;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.roleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #edf0f2;
+    transition: background 0.2s;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background: #f5fafb;
+    }
+}
+
+.roleName {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+// Edit Button
+
+// Only the icon shows. No background, border or shadow in any state.
+.editButton,
+.editButton:hover,
+.editButton:focus,
+.editButton:focus-visible,
+.editButton:active,
+.editButton:enabled:hover,
+.editButton:enabled:focus,
+.editButton:enabled:active {
+    width: 30px !important;
+    height: 30px !important;
+    color: #307a8a !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: 0 none !important;
+}
+
+// the only hover feedback: the icon gets a little darker
+.editButton:hover,
+.editButton:enabled:hover {
+    color: #1f5c69 !important;
+}
+
+.editButton :global(.p-button-icon),
+.editButton i {
+    color: inherit !important;
+}
+
+// Empty Message
+
+.emptyMessage {
+    padding: 30px;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+}
+
+// Dialog
+
+.roleDialog {
+    font-family: "Poppins", sans-serif;
+
+    :global(.p-dialog-header) {
+        padding: 16px 20px;
+        border-bottom: 1px solid #edf0f2;
+    }
+
+    :global(.p-dialog-title) {
+        font-family: "Poppins", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    :global(.p-dialog-content) {
+        padding: 20px;
+    }
+
+    :global(.p-dialog-footer) {
+        padding: 12px 20px;
+        border-top: 1px solid #edf0f2;
+    }
+}
+
+// Dialog Body
+
+.dialogBody {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    label {
+        font-size: 12px;
+        font-weight: 500;
+        color: #333;
+    }
+}
+
+.required {
+    color: #dc3545;
+}
+
+// Input
+
+.roleInput {
+    width: 100%;
+    height: 36px;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+// Dialog Footer
+
+.dialogFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+// Cancel Button
+
+.cancelButton {
+    background: #ffffff !important;
+    color: #555 !important;
+    border: 1px solid #d5dadd !important;
+    border-radius: 5px !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 12px !important;
+
+    &:hover {
+        background: #f5f5f5 !important;
+    }
+}
+
+// Add / Update Button
+
+.addButton {
+    background: #307a8a !important;
+    border: 1px solid #307a8a !important;
+    border-radius: 5px !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 12px !important;
+    padding: 9px 23px !important;
+
+    &:hover {
+        background: #256675 !important;
+        border-color: #256675 !important;
+    }
+}
+
+// Error Message
+
+.errorMessage {
+    display: block;
+    color: #dc3545;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+// Responsive
+
+@media screen and (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .headerActions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .searchInput {
+        width: 100%;
+    }
+
+}
+
+
+// ==================================================================
+// PrimeReact: no focus ring / shadow, ONE focus style, aligned search
+// Scoped to this page only (the dialog and dropdown panel open in
+// <body>, so the scope is "body that contains this page").
+// Focus = teal border only. Change #307a8a to restyle all of it.
+// ==================================================================
+:global(body:has([class*='rolesContainer'])) {
+
+    // 1. Remove every default ring / shadow / outline
+    :global(.p-button),
+    :global(.p-button:hover),
+    :global(.p-button:focus),
+    :global(.p-button:focus-visible),
+    :global(.p-button:active),
+    :global(.p-button:enabled:hover),
+    :global(.p-button:enabled:focus),
+    :global(.p-button:enabled:active),
+    :global(.p-inputtext),
+    :global(.p-inputtext:enabled:hover),
+    :global(.p-inputtext:enabled:focus),
+    :global(.p-inputtext:focus),
+    :global(.p-dropdown),
+    :global(.p-dropdown:hover),
+    :global(.p-dropdown:focus),
+    :global(.p-dropdown:focus-visible),
+    :global(.p-dropdown.p-focus),
+    :global(.p-dropdown.p-inputwrapper-focus),
+    :global(.p-dropdown:not(.p-disabled):hover),
+    :global(.p-dropdown:not(.p-disabled).p-focus),
+    :global(.p-dropdown:not(.p-disabled).p-inputwrapper-focus),
+    :global(.p-dropdown .p-dropdown-trigger:focus),
+    :global(.p-dropdown .p-dropdown-label:focus),
+    :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:focus),
+    :global(.p-dialog-header-icon),
+    :global(.p-dialog-header-icon:focus),
+    :global(.p-dialog-header-icon:enabled:focus) {
+        outline: 0 none !important;
+        outline-offset: 0 !important;
+        box-shadow: none !important;
+    }
+
+    // 2. Hover on fields: soft grey border
+    :global(.p-inputtext:enabled:hover),
+    :global(.p-dropdown:not(.p-disabled):hover) {
+        border-color: #9ca3af !important;
+    }
+
+    // 3. Focus on fields: teal border
+    :global(.p-inputtext:enabled:focus),
+    :global(.p-inputtext:focus),
+    :global(.p-dropdown:focus),
+    :global(.p-dropdown.p-focus),
+    :global(.p-dropdown.p-inputwrapper-focus),
+    :global(.p-dropdown:not(.p-disabled).p-focus),
+    :global(.p-dropdown:not(.p-disabled).p-inputwrapper-focus) {
+        border-color: #307a8a !important;
+    }
+
+    // 4. Focus on buttons: same teal border, keyboard only
+    :global(.p-button:focus-visible) {
+        border-color: #307a8a !important;
+    }
+
+    // Dropdown panel (in case a dropdown is used on this page)
+    :global(.p-dropdown-panel) {
+        border: 1px solid #e3e8ed;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 6px 16px rgba(23, 43, 69, 0.08);
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item) {
+        font-family: "Poppins", sans-serif;
+        font-size: 12px;
+        padding: 9px 12px;
+        color: #374151;
+        transition: background-color 0.2s ease;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover) {
+        background: #eeeeee;
+        color: #374151;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight) {
+        background: #e5e7eb;
+        color: #374151;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-empty-message) {
+        padding: 9px 12px;
+        font-size: 12px;
+        color: #8492a5;
+    }
+
+    // Dropdown search: icon FIRST, then the text box, one aligned row
+    :global(.p-dropdown-panel .p-dropdown-header) {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        padding: 0 12px;
+        height: 40px;
+        box-sizing: border-box;
+        background: #ffffff;
+        border-bottom: 1px solid #edf0f2;
+        transition: border-color 0.2s ease;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-header:focus-within) {
+        border-bottom-color: #307a8a;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-header .p-dropdown-filter-container) {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-header .p-dropdown-filter) {
+        display: block !important;
+        width: 100%;
+        height: 100%;
+        margin: 0 !important;
+        padding: 0 6px 0 24px !important;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        font-size: 12px;
+        line-height: normal;
+        border: none !important;
+        border-radius: 0;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 none !important;
+    }
+
+    :global(.p-dropdown-panel .p-dropdown-header .p-dropdown-filter-icon) {
+        position: absolute;
+        left: 0 !important;
+        right: auto !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        margin: auto 0 !important;
+        transform: none !important;
+        display: block;
+        width: 12px;
+        height: 12px;
+        font-size: 12px;
+        line-height: 1;
+        color: #8492a5;
+        pointer-events: none;
+    }
+}
+
+
+.tableContainer {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+.rolesTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Poppins", sans-serif;
+
+    thead {
+        background: #307a8a;
+
+        th {
+            padding: 13px 16px;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+        }
+    }
+
+    tbody {
+        tr {
+            border-bottom: 1px solid #eeeeee;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            &:hover {
+                background: #f8fbfc;
+            }
+        }
+
+        td {
+            padding: 12px 16px;
+            font-size: 12px;
+            color: #333333;
+        }
+    }
+}
+
+.roleName {
+    font-weight: 500;
+}
+
+.actionsHeader {
+    width: 100px;
+    text-align: center !important;
+}
+
+.actionsCell {
+    text-align: center;
+}
+
+.editButton {
+    border: none;
+    background: transparent;
+    color: #307a8a;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px 10px;
+
+    &:hover {
+        background: #eaf4f6;
+        border-radius: 4px;
+    }
+}
+
+.noData {
+    text-align: center !important;
+    padding: 25px !important;
+    color: #888888 !important;
+}
+
+.emptyMessage {
+    text-align: center;
+    padding: 25px;
+    color: #888888;
+    font-size: 12px;
+}

@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.21.0",
+    "sdksVersions": {},
+    "version": "1.23.2",
+    "libraryName": "roca-dms",
+    "libraryId": "7912996b-b304-4bf4-beaf-a6cae0c94ec0",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "rocaDms",
+    "solutionShortDescription": "rocaDms description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

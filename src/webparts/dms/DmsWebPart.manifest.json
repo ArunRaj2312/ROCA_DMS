@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "3c4f9160-571b-4bfc-8f79-4475c0287147",
+  "alias": "DmsWebPart",
+  "componentType": "WebPart",
+
+  "version": "*",
+  "manifestVersion": 2,
+
+  
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "TeamsPersonalApp",
+    "TeamsTab",
+    "SharePointFullPage"
+  ],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70", 
+      "group": { "default": "Advanced" },
+      "title": { "default": "DMS" },
+      "description": { "default": "DMS description" },
+      "officeFabricIconFontName": "Page",
+      "properties": {
+        "description": "DMS"
+      }
+    }
+  ]
+}

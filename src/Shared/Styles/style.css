@@ -1,0 +1,80 @@
+
+:root {
+    --primary-color: #307a8a;
+    --primary-color-text: #ffffff;
+}
+ 
+
+*::-webkit-scrollbar {
+  width: 10px;
+  /* background-color: #307a8a; */
+}
+ 
+*::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+  background-color: white;
+}
+ 
+div,
+p,
+b,
+h1,
+h2,
+h3,
+h4,
+h5,
+h5,
+button,
+li {
+  /* font-family: "Poppins", sans-serif !important; */
+  font-family: "Poppins" !important;
+}
+ 
+#workbenchPageContent {
+  max-width: 100%;
+}
+ 
+.content_3f3fd3c2,
+.CanvasZone {
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Top page command bar */
+#spCommandBar,
+[data-automationid="pageCommandBar"],
+[data-automation-id="pageCommandBar"],
+div[class*="commandBarWrapper"],
+div[class*="pageCommandBar"],
+
+/* Left app bar (Home / Discover / Publish / Build / OneDrive) */
+#sp-appBar,
+[data-automationid="sp-appBar"],
+[data-automation-id="sp-appBar"],
+div[class*="spAppBar"],
+div[class*="appBar"],
+
+/* Existing ones */
+#CommentsWrapper,
+[data-automationid="SiteHeader"],
+[data-automationid="SimpleFooter"] {
+  display: none !important;
+}
+ 
+/* #spCommandBar,
+#CommentsWrapper,
+[data-automationid="SiteHeader"],
+#sp-appBar,
+[data-automationid="SimpleFooter"] {
+  display: none !important;
+} */
+ 
+.sp-pageLayout-horizontalNav {
+  margin: 0 !important;
+}
+[data-automation-id="contentScrollRegion"] {
+  overflow-y: hidden !important;
+}
+ 
+
