@@ -1,4 +1,4 @@
-import { getMSGraphClient, getSP } from "../Services/initService";
+import { getCurrentSiteUrl, getMSGraphClient, getSP } from "../Services/initService";
 
 import "@pnp/sp/items";
 import "@pnp/sp/lists";
@@ -8,10 +8,15 @@ import "@pnp/sp/fields";
 import "@pnp/sp/site-users/web";
 
 import { Web } from "@pnp/sp/webs";
+import { findEmployeeMasterUrl } from "../../../Shared/constants/Config";
 
 
-const remoteSiteUrl =
-    "https://chandrudemo.sharepoint.com/sites/roca";
+// const remoteSiteUrl =
+//     "https://chandrudemo.sharepoint.com/sites/roca";
+
+    
+
+
 
 const REQUEST_LIST = "Requests";
 
@@ -20,15 +25,31 @@ const DOCUMENT_LIBRARY = "NDMSDocuments";
 
 const EMPLOYEE_LIST = "EmployeeMaster";
 
+const NATURE_OF_SERVICE_LIST = "NatureOfService";
+
 
 // Remote site connection
+// Remote site connection
 const getRemoteWeb = () => {
+
+    const remoteSiteUrl = findEmployeeMasterUrl(getCurrentSiteUrl());
+    
+
+    console.log("Current Site URL:", getCurrentSiteUrl());
+    console.log("Remote Site URL:", remoteSiteUrl);
+
+
+
+    if (!remoteSiteUrl) {
+        throw new Error(
+            "Unable to identify the Employee Master SharePoint site."
+        );
+    }
 
     const sp = getSP();
 
     return Web([sp.web, remoteSiteUrl]);
 };
-
 
 // Get or create the folder for a request item
 const getOrCreateRequestFolder = async (itemId: number) => {
@@ -69,7 +90,7 @@ const getOrCreateRequestFolder = async (itemId: number) => {
 export const getNatureOfService = async () => {
 
     const response = await getSP()
-        .web.lists.getByTitle("NatureOfService")
+        .web.lists.getByTitle(NATURE_OF_SERVICE_LIST)
         .items
         .select("Id", "Title")();
 

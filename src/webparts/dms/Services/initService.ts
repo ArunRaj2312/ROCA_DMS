@@ -35,3 +35,14 @@ export const getMSGraphClient = async (): Promise<MSGraphClientV3> => {
 
     return await _context.msGraphClientFactory.getClient("3");
 };
+
+
+export const getCurrentSiteUrl = (): string => {
+    if (!_context) {
+        throw new Error("SPFx context not initialized");
+    }
+
+    return _context.pageContext.web.absoluteUrl;
+
+    
+};

@@ -903,12 +903,12 @@ $muted: #8492a5;
     }
 
     :global(.ms-BasePicker-text:hover) {
-        border-color: #9ca3af;
+        border-color: #9ca3af !important;
     }
 
     :global(.ms-BasePicker-text:focus-within) {
         // border-color: $focus;
-        box-shadow: none;
+        box-shadow: none !important;
     }
 
     :global(.ms-BasePicker-input) {
@@ -1366,4 +1366,50 @@ $muted: #8492a5;
   background: #eef2ff;
   color: #307a8a;
   font-weight: 700;
+}
+
+
+
+/* View mode: looks like edit mode, but locked */
+.readOnlyForm {
+
+    :global(.p-disabled),
+    :global(.p-component:disabled),
+    :global(.p-inputtext:disabled) {
+        opacity: 1 !important;
+        background: #ffffff !important;
+        color: #374151 !important;
+        -webkit-text-fill-color: #374151;
+        cursor: default;
+    }
+
+    :global(.p-dropdown-label),
+    :global(.p-multiselect-token-label) {
+        color: #374151 !important;
+    }
+
+
+
+    
+
+    /* People picker */
+    .peoplePickerWrapper {
+        pointer-events: none;
+
+        > *,
+        input,
+        input:disabled {
+            opacity: 1 !important;
+            background: #ffffff !important;
+            color: #374151 !important;
+        }
+
+        button,
+        :global(.p-autocomplete-token-icon),
+        :global(.p-chip-remove-icon) {
+            display: none !important; // hides the × button
+        }
+    }
+
+    
 }

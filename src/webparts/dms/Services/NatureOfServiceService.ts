@@ -5,6 +5,9 @@ import "@pnp/sp/webs";
 import "@pnp/sp/lists";
 import "@pnp/sp/items";
 
+const NATURE_OF_SERVICE_LIST = "NatureOfService";
+
+
 // Fetch Nature of Service
 export const getNatureOfServices = async () => {
 
@@ -13,7 +16,7 @@ export const getNatureOfServices = async () => {
         const sp = getSP();
 
         const response = await sp.web.lists
-            .getByTitle("NatureOfService")
+            .getByTitle(NATURE_OF_SERVICE_LIST)
             .items
             .select("Id", "Title")
             .orderBy("Title", true)();
@@ -45,7 +48,7 @@ export const addNatureOfService = async (
         const sp = getSP();
 
         const response = await sp.web.lists
-            .getByTitle("NatureOfService")
+            .getByTitle(NATURE_OF_SERVICE_LIST)
             .items
             .add({
                 Title: natureOfServiceName
@@ -79,7 +82,7 @@ export const updateNatureOfService = async (
         const sp = getSP();
 
         const response = await sp.web.lists
-            .getByTitle("NatureOfService")
+            .getByTitle(NATURE_OF_SERVICE_LIST)
             .items
             .getById(id)
             .update({
