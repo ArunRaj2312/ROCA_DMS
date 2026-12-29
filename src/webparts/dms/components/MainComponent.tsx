@@ -203,22 +203,39 @@ useEffect(() => {
   };
 
   // Close RequestForm / ViewForm and return to originating dashboard
-  const handleCloseNewRequest = (): void => {
-    const fallbackPath = access?.isAdmin
-      ? "/admin/all-requests"
-      : access?.isInitiator
-        ? "/initiator/all-requests"
-        : access?.isManagement
-          ? "/management/all-requests"
-          : "/no-access";
+ 
 
-    const stateFrom = (location.state as { from?: string } | null)?.from;
-    const destination = stateFrom || returnPath || fallbackPath;
+  const handleCloseNewRequest = (
+  toastMessage?: {
+    severity: "success" | "warn";
+    summary: string;
+    detail: string;
+  }
+): void => {
+  const fallbackPath = access?.isAdmin
+    ? "/admin/all-requests"
+    : access?.isInitiator
+      ? "/initiator/all-requests"
+      : access?.isManagement
+        ? "/management/all-requests"
+        : "/no-access";
 
-    navigate(destination);
+  const stateFrom = (location.state as { from?: string } | null)?.from;
 
-    // setShowNewRequestForm(false);
-  };
+  // New Request should always return to Initiator All Requests
+  const destination =
+    reqFormMode === "new"
+      ? "/initiator/all-requests"
+      : stateFrom || returnPath || fallbackPath;
+
+  navigate(destination, {
+    replace: true,
+    state: toastMessage
+      ? { dashboardToast: toastMessage }
+      : null,
+  });
+};
+
 
   if (loading || !access) {
     return (
@@ -228,6 +245,8 @@ useEffect(() => {
       </div>
     );
   }
+
+  //chooses a dashboard based on user role and redirects to no-access if user has no access
 
   // Default landing page
   const defaultPath = access.isAdmin

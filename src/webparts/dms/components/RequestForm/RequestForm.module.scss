@@ -410,18 +410,7 @@ $muted: #8492a5;
   }
 }
 
-// ---------- Error ----------
-// .errorMessage {
-//     display: flex;
-//     align-items: center;
-//     gap: 6px;
-//     margin: 8px 0 0;
-//     padding: 6px 10px;
-//     border-radius: 6px;
-//     background: #fff0f0;
-//     color: #c03939;
-//     font-size: 11px;
-// }
+
 
 // ---------- Attachments ----------
 .uploadArea {
@@ -1025,83 +1014,6 @@ $muted: #8492a5;
   color: #367f8c !important;
 }
 
-/* Calendar - Compact Theme */
-// .requestForm {
-//     :global(.p-calendar) {
-//         width: 100%;
-//         font-family: 'Poppins', sans-serif;
-//     }
-
-//     :global(.p-calendar .p-inputtext) {
-//         height: 34px;
-//         font-size: 12px;
-//         font-family: 'Poppins', sans-serif;
-//         padding: 7px 10px;
-//         border: 1px solid #ced4da;
-//         border-radius: 5px;
-//     }
-
-//     :global(.p-calendar .p-inputtext:focus) {
-//         border-color: #307a8a;
-//         box-shadow: 0 0 0 2px rgba(48, 122, 138, 0.12);
-//     }
-
-//     :global(.p-calendar .p-datepicker-trigger) {
-//         width: 34px;
-//         background: #307a8a;
-//         border: 1px solid #307a8a;
-//         color: #ffffff;
-//     }
-
-//     :global(.p-calendar .p-datepicker-trigger:hover) {
-//         background: #256573;
-//         border-color: #256573;
-//     }
-
-//     /* Calendar popup */
-//     :global(.p-datepicker) {
-//         font-family: 'Poppins', sans-serif;
-//         font-size: 11px;
-//         // padding: 8px;
-//         border-radius: 8px;
-//     }
-
-//     :global(.p-datepicker table) {
-//         font-size: 0.8rem !important;
-//         // margin: 5px 0;
-//     }
-
-//     :global(.p-datepicker table td ) {
-//         padding:0px !important ;
-//     }
-//     :global(.p-datepicker table td > span) {
-//         width: 28px;
-//         height: 28px;
-//         font-size: 11px;
-//         border-radius: 5px;
-//     }
-
-//     :global(.p-datepicker table td > span.p-highlight) {
-//         background: #307a8a;
-//         color: #ffffff;
-//     }
-
-//     :global(.p-datepicker table td > span:focus) {
-//         box-shadow: 0 0 0 2px rgba(48, 122, 138, 0.2);
-//     }
-
-//     :global(.p-datepicker .p-datepicker-title button) {
-//         font-size: 8px;
-//         color: #307a8a;
-//     }
-
-//     :global(.p-datepicker .p-datepicker-prev),
-//     :global(.p-datepicker .p-datepicker-next) {
-//         width: 28px;
-//         height: 28px;
-//         color: #307a8a;
-//     }
-// }
 
 /* MultiSelect - selected box and chips */
 /* MultiSelect - compact chips, outer box unchanged */

@@ -439,11 +439,35 @@ export const uploadRequestFiles = async (
     // Get or create the same request folder
     const destinationFolder = await getOrCreateRequestFolder(itemId);
 
+
+        // Get existing files from the folder
+    const existingFiles = await destinationFolder.folder.files();
+
+
     // Upload newly selected files into that folder
     for (const file of selectedFiles) {
+
+         // Check whether the same filename already exists
+      const fileExists = existingFiles.some(
+        (existingFile: any) =>
+          existingFile.Name.toLowerCase() === file.name.toLowerCase()
+      );
+
+      if (fileExists) {
+        console.log("Replacing existing document:", file.name);
+      } else {
+        console.log("Uploading new document:", file.name);
+      }
       await destinationFolder.folder.files.addUsingPath(file.name, file, {
         Overwrite: true,
       });
+
+       console.log(
+        fileExists
+          ? "Document replaced successfully:"
+          : "Document uploaded successfully:",
+        file.name
+      );
     }
 
     console.log("New documents uploaded successfully.");
@@ -526,6 +550,81 @@ export const updateRequestActiveOrInactive = async (
   } catch (error) {
     console.error("Error updating Active/Inactive status:", error);
 
+    throw error;
+  }
+};
+
+
+
+// 16. Synchronise request documents during Re-submit
+export const syncRequestDocuments = async (
+  itemId: number,
+  existingDocuments: {
+    name: string;
+    url: string;
+    size: number;
+  }[],
+  selectedFiles: File[],
+): Promise<void> => {
+  try {
+    const destinationFolder = await getOrCreateRequestFolder(itemId);
+
+    const folderUrl = destinationFolder.serverRelativeUrl;
+
+    // Get the files currently stored in this request folder.
+    const currentFiles = await destinationFolder.folder.files.select(
+      "Name",
+      "ServerRelativeUrl",
+    )();
+
+    // Names of all documents that should remain after Re-submit.
+    const requiredNames = new Set([
+      ...existingDocuments.map((doc) => doc.name.toLowerCase()),
+      ...selectedFiles.map((file) => file.name.toLowerCase()),
+    ]);
+
+    // Delete files that are no longer displayed in the UI.
+    for (const currentFile of currentFiles) {
+      if (!requiredNames.has(currentFile.Name.toLowerCase())) {
+        await getSP()
+          .web.getFileByServerRelativePath(currentFile.ServerRelativeUrl)
+          .delete();
+
+        console.log("Removed document:", currentFile.Name);
+      }
+    }
+
+    // Copy remaining reference documents into the current request folder.
+    for (const doc of existingDocuments) {
+      const isAlreadyInCurrentFolder = doc.url.toLowerCase().startsWith(
+        `${folderUrl}/`.toLowerCase(),
+      );
+
+      if (!isAlreadyInCurrentFolder) {
+        const destinationUrl = `${folderUrl}/${doc.name}`;
+
+        await getSP().web
+          .getFileByServerRelativePath(doc.url)
+          .copyTo(destinationUrl, true);
+
+        console.log("Reference document copied:", doc.name);
+      }
+    }
+
+    // Upload newly selected files.
+    for (const file of selectedFiles) {
+      await destinationFolder.folder.files.addUsingPath(
+        file.name,
+        file,
+        { Overwrite: true },
+      );
+
+      console.log("Document uploaded:", file.name);
+    }
+
+    console.log("Request documents synchronised successfully.");
+  } catch (error) {
+    console.error("Error synchronising request documents:", error);
     throw error;
   }
 };

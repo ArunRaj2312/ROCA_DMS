@@ -1,24 +1,22 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./DashBoard.module.scss";
-// import * as XLSX from "xlsx";
-// import * as XLSX from "xlsx";
+
 import * as XLSX from "xlsx-js-style";
 import Loader from "../Loader/Loader";
 
-import {
-  getLocationMaster,
-  getDepartmentMaster,
-  getBrandMaster,
-  getNatureOfService,
-} from "../../Services/RequestService";
-
-import { getDashboardRequests } from "../../Services/DashboardService";
+import { getDashboardRequests,  getCurrentUserEmail } from "../../Services/DashboardService";
 import { getDashboardPermissions } from "../../Services/WorkflowService";
 
 import { IDashboardState, IRequest } from "./IDashboard";
 
 // import ViewForm from "../ViewForm/ViewForm";
-import RequestForm from "../RequestForm/RequestForm";
+// import RequestForm from "../RequestForm/RequestForm";
+
+import RequestForm, {
+  DashboardToastMessage,
+} from "../RequestForm/RequestForm";
+
+import { Toast } from "primereact/toast";
 
 import { InputText } from "primereact/inputtext";
 import { Dropdown } from "primereact/dropdown";
@@ -72,9 +70,7 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
     selectedService: null,
     fromDate: "",
     toDate: "",
-    selectedLocation: null,
-    selectedVertical: null,
-    selectedDepartment: null,
+
     selectedActiveStatus: "__ALL__",
     selectedRequest: null,
     showAdvancedFilters: false,
@@ -99,7 +95,7 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
   // -----------------------------------------
   // USER PERMISSIONS
   // -----------------------------------------
-
+const [currentUserEmail, setCurrentUserEmail] = useState<string>("");
   const [permissions, setPermissions] = useState<IDashboardPermissions>({
     isInitiator: false,
     isManagement: false,
@@ -109,47 +105,69 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
 
   const tableRef = useRef<any>(null);
 
-  // -----------------------------------------
-  // MASTER DROPDOWN OPTIONS
-  // -----------------------------------------
-
-  const [locationOptions, setLocationOptions] = useState<IOption[]>([]);
-
-  const [verticalOptions, setVerticalOptions] = useState<IOption[]>([]);
-
-  const [departmentOptions, setDepartmentOptions] = useState<IOption[]>([]);
-
-  const [serviceOptions, setServiceOptions] = useState<IOption[]>([]);
+  const toastRef = useRef<Toast>(null);
 
   // -----------------------------------------
   // LOAD DASHBOARD DATA
   // -----------------------------------------
 
+  // const loadDashboardData = async (): Promise<void> => {
+  //   setState((prev) => ({
+  //     ...prev,
+  //     loading: true,
+  //     error: "",
+  //   }));
+
+  //   try {
+  //     const data = await getDashboardRequests();
+
+  //     setState((prev) => ({
+  //       ...prev,
+  //       requests: data,
+  //       loading: false,
+  //     }));
+  //   } catch (error) {
+  //     console.error("Dashboard loading error:", error);
+
+  //     setState((prev) => ({
+  //       ...prev,
+  //       loading: false,
+  //       error: "Unable to load dashboard data.",
+  //     }));
+  //   }
+  // };
+
+
   const loadDashboardData = async (): Promise<void> => {
+  setState((prev) => ({
+    ...prev,
+    loading: true,
+    error: "",
+  }));
+
+  try {
+    const [data, userEmail] = await Promise.all([
+      getDashboardRequests(),
+      getCurrentUserEmail(),
+    ]);
+
+    setCurrentUserEmail(userEmail);
+
     setState((prev) => ({
       ...prev,
-      loading: true,
-      error: "",
+      requests: data,
+      loading: false,
     }));
+  } catch (error) {
+    console.error("Dashboard loading error:", error);
 
-    try {
-      const data = await getDashboardRequests();
-
-      setState((prev) => ({
-        ...prev,
-        requests: data,
-        loading: false,
-      }));
-    } catch (error) {
-      console.error("Dashboard loading error:", error);
-
-      setState((prev) => ({
-        ...prev,
-        loading: false,
-        error: "Unable to load dashboard data.",
-      }));
-    }
-  };
+    setState((prev) => ({
+      ...prev,
+      loading: false,
+      error: "Unable to load dashboard data.",
+    }));
+  }
+};
 
   // -----------------------------------------
   // LOAD USER PERMISSIONS
@@ -174,24 +192,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
   // LOAD MASTER DATA
   // -----------------------------------------
 
-  const loadMasterData = async (): Promise<void> => {
-    try {
-      const [locations, departments, verticals, services] = await Promise.all([
-        getLocationMaster(),
-        getDepartmentMaster(),
-        getBrandMaster(),
-        getNatureOfService(),
-      ]);
-
-      setLocationOptions(locations);
-      setDepartmentOptions(departments);
-      setVerticalOptions(verticals);
-      setServiceOptions(services);
-    } catch (error) {
-      console.error("Error loading dashboard master data:", error);
-    }
-  };
-
   // -----------------------------------------
   // NORMALIZE VALUES
   // -----------------------------------------
@@ -215,26 +215,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
   // CALCULATE CONTRACT STATUS
   // -----------------------------------------
 
-  // const getContractStatus = (item: IRequest): string => {
-  //     const startDate = getDateKey(item.ContractPeriodStart);
-  //     const endDate = getDateKey(item.ContractPeriodEnd);
-
-  //     if (!startDate || !endDate || startDate > endDate) {
-  //         return "Inactive";
-  //     }
-
-  //     const today = new Date();
-
-  //     const todayDate = [
-  //         today.getFullYear(),
-  //         String(today.getMonth() + 1).padStart(2, "0"),
-  //         String(today.getDate()).padStart(2, "0")
-  //     ].join("-");
-
-  //     // Future and current contracts are Active.
-  //     return todayDate <= endDate ? "Active" : "Inactive";
-  // };
-
   const getContractStatus = (item: IRequest): string => {
     return item.ActiveOrInactive || "Inactive";
   };
@@ -245,18 +225,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
 
   const formatDate = (value: string) => {
     // if (!value) return "-";
-
-    // const datePart = getDateKey(value);
-    // const parts = datePart.split("-");
-
-    // if (parts.length !== 3) return "-";
-
-    // const year = parts[0];
-    // const month = parts[1];
-    // const day = parts[2];
-
-    // return `${day}-${month}-${year}`;
-
     return value ? moment(value).format("DD-MM-YYYY") : "";
   };
 
@@ -290,46 +258,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
       ).values(),
     ),
   ];
-  // -----------------------------------------
-  // FILTER OPTIONS
-  // -----------------------------------------
-
-  const locationFilterOptions: IOption[] = [
-    { label: "All Locations", value: "__ALL__" },
-    ...locationOptions,
-  ];
-
-  const verticalFilterOptions: IOption[] = [
-    { label: "All Verticals", value: "__ALL__" },
-    ...verticalOptions,
-  ];
-
-  const departmentFilterOptions: IOption[] = [
-    { label: "All Departments", value: "__ALL__" },
-    ...departmentOptions,
-  ];
-
-  // const activeStatusOptions: IOption[] = [
-  //     { label: "All Status", value: "__ALL__" },
-  //     { label: "Active", value: "Active" },
-  //     { label: "Inactive", value: "Inactive" }
-  // ];
-
-  //     const activeStatusOptions: IOption[] = [
-  //     { label: "All Status", value: "__ALL__" },
-  //     ...Array.from(
-  //         new Set(
-  //             state.requests
-  //                 .map(item => item.ActiveOrInactive)
-  //                 .filter((status): status is string =>
-  //                     !!status && status.trim() !== ""
-  //                 )
-  //         )
-  //     ).map(status => ({
-  //         label: status,
-  //         value: status
-  //     }))
-  // ];
 
   // -----------------------------------------
   // FILTER REQUESTS
@@ -342,6 +270,14 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
 
     const matchesReopenedDashboard =
       !isReopenedDashboard || normalize(item.Status) === "reopened";
+
+
+      const matchesInitiator =
+  !isInitiatorDashboard ||
+  (
+    currentUserEmail !== "" &&
+    normalize(item.Author?.EMail) === normalize(currentUserEmail)
+  );
 
     const matchesGlobal =
       !globalSearch ||
@@ -386,35 +322,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
     const matchesToDate =
       !state.toDate || (startDate !== "" && startDate <= state.toDate);
 
-    const itemLocations = (item.Location || "")
-      .split(/[,;\n\r]+/)
-      .map((location) => normalize(location))
-      .filter((location) => location !== "");
-
-    const selectedLocation = normalize(state.selectedLocation);
-
-    const matchesLocation =
-      !selectedLocation ||
-      selectedLocation === "__all__" ||
-      itemLocations.some(
-        (location) =>
-          location === selectedLocation || location.includes(selectedLocation),
-      );
-
-    const selectedVertical = normalize(state.selectedVertical);
-
-    const matchesVertical =
-      !selectedVertical ||
-      selectedVertical === "__all__" ||
-      normalize(item.Vertical) === selectedVertical;
-
-    const selectedDepartment = normalize(state.selectedDepartment);
-
-    const matchesDepartment =
-      !selectedDepartment ||
-      selectedDepartment === "__all__" ||
-      normalize(item.Department) === selectedDepartment;
-
     const selectedActiveStatus = normalize(state.selectedActiveStatus);
 
     const matchesActiveStatus =
@@ -423,19 +330,16 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
       normalize(activeStatus) === selectedActiveStatus;
 
     return (
+      matchesInitiator &&
       matchesReopenedDashboard &&
       matchesGlobal &&
       matchesVendor &&
       matchesService &&
       matchesFromDate &&
       matchesToDate &&
-      matchesLocation &&
-      matchesVertical &&
-      matchesDepartment &&
       matchesActiveStatus
     );
   });
-
   // -----------------------------------------
   // RESET ALL FILTERS
   // -----------------------------------------
@@ -452,9 +356,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
       // Advanced filters
       fromDate: "",
       toDate: "",
-      selectedLocation: null,
-      selectedVertical: null,
-      selectedDepartment: null,
       selectedActiveStatus: "__ALL__",
 
       // Keep advanced filter panel visibility unchanged
@@ -540,10 +441,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
   // -----------------------------------------
 
   const handleOpenViewForm = (rowData: IRequest): void => {
-    // setSelectedRequestId(Number(rowData.Id));
-    // setViewFormMode("view"); // No Submit or Reopen button
-    // setShowRequestForm(false);
-    // setShowViewForm(true);
     setSelectedReqId(Number(rowData.Id));
     setReqFormMode("view");
     navigate("/Viewform", { state: { from: location.pathname } });
@@ -597,70 +494,35 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
       rowData.ActiveOrInactive === "Active" &&
       currentStatus === "submitted"
     ) {
-      // if (
-      //     currentStatus === "submitted"
-      // ) {
       return "viewFormEdit";
-      // }
     }
 
     // ADMIN / UNAUTHORIZED USER / OTHER STATUS
     return null;
   };
 
-  // const handleEditClick = (rowData: IRequest): void => {
-  //     const target = getEditTarget(rowData);
-
-  //     if (!target) return;
-
-  //     setSelectedRequestId(Number(rowData.Id));
-
-  //     if (target === "requestForm") {
-  //         setRequestFormMode("edit");
-  //         setShowViewForm(false);
-  //         setShowRequestForm(true);
-  //     } else {
-  //         setViewFormMode("edit");
-  //         setShowRequestForm(false);
-  //         setShowViewForm(true);
-  //     }
-  // };
-
   const handleEditClick = (rowData: IRequest): void => {
     const target = getEditTarget(rowData);
 
     if (!target) return;
 
-    // setSelectedRequestId(Number(rowData.Id));
     setSelectedReqId(Number(rowData.Id));
-    // Initiator + Reopened
+
     if (target === "requestForm") {
-      // setRequestFormMode("edit");
       setReqFormMode("edit");
       navigate("/Reqform", { state: { from: location.pathname } });
-
-      // setShowViewForm(false);
-      // setShowRequestForm(true);
     }
 
     // Initiator + Submitted
     else if (target === "viewFormView") {
       setReqFormMode("view");
       navigate("/Viewform", { state: { from: location.pathname } });
-
-      // setViewFormMode("view");
-      // setShowRequestForm(false);
-      // setShowViewForm(true);
     }
 
     // Management + Submitted / Reopened
     else if (target === "viewFormEdit") {
       setReqFormMode("edit");
       navigate("/ViewForm", { state: { from: location.pathname } });
-
-      // setViewFormMode("edit");
-      // setShowRequestForm(false);
-      // setShowViewForm(true);
     }
   };
 
@@ -676,7 +538,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
         text
         rounded
         className={styles.viewButton}
-        // tooltip="View"
         onClick={() => handleOpenViewForm(rowData)}
       />
 
@@ -687,7 +548,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
           text
           rounded
           className={styles.editButton}
-          // tooltip="Edit"
           onClick={() => handleEditClick(rowData)}
         />
       )}
@@ -744,21 +604,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
       "Active / Inactive": getContractStatus(item),
     }));
 
-    // const worksheet = XLSX.utils.json_to_sheet(exportData);
-
-    // const workbook = XLSX.utils.book_new();
-
-    // XLSX.utils.book_append_sheet(
-    //     workbook,
-    //     worksheet,
-    //     "Dashboard Requests"
-    // );
-
-    // XLSX.writeFile(
-    //     workbook,
-    //     "NDMS_Reports.xlsx"
-    // );
-
     const worksheet = XLSX.utils.json_to_sheet(exportData);
 
     const headers = Object.keys(exportData[0] || {});
@@ -798,16 +643,14 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
       selectedService: null,
       fromDate: "",
       toDate: "",
-      selectedLocation: null,
-      selectedVertical: null,
-      selectedDepartment: null,
+
       selectedActiveStatus: "__ALL__",
       showAdvancedFilters: false,
     }));
 
     setLoader(true);
     void loadDashboardData();
-    void loadMasterData();
+
     void loadPermissions();
 
     const fontLink = document.createElement("link");
@@ -822,19 +665,32 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
     };
   }, [location.pathname]);
 
-  // -----------------------------------------
-  // DISPLAY SEPARATE VIEW FORM
-  // -----------------------------------------
 
-  // if (showViewForm && selectedRequestId !== null) {
-  //     return (
-  //         <ViewForm
-  //             requestId={selectedRequestId}
-  //             mode={viewFormMode}
-  //             onClose={handleCloseForm}
-  //         />
-  //     );
-  // }
+
+  useEffect(() => {
+  const navigationState = location.state as
+    | { dashboardToast?: DashboardToastMessage }
+    | null;
+
+  const toastMessage = navigationState?.dashboardToast;
+
+  if (!toastMessage || loader) {
+    return;
+  }
+
+  toastRef.current?.show({
+    severity: toastMessage.severity,
+    summary: toastMessage.summary,
+    detail: toastMessage.detail,
+    life: 4000,
+  });
+
+  // Remove the navigation state after displaying the toast.
+  navigate(location.pathname, {
+    replace: true,
+    state: null,
+  });
+}, [location.state, loader, location.pathname, navigate]);
 
   // -----------------------------------------
   // DISPLAY REQUEST FORM IN EDIT MODE
@@ -854,11 +710,13 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
   // DASHBOARD UI
   // -----------------------------------------
 
-  return loader ? (
+  return (
+    
     <>
-      {" "}
-      <Loader visible={loader} message="Loading dashboard..." />
-    </>
+    <Toast ref={toastRef} position="top-right" />
+     
+   { loader ?  (<Loader visible={loader} message="Loading dashboard..." />
+    
   ) : (
     <div className={styles.dashboard}>
       <div className={styles.dashboardContent}>
@@ -1014,63 +872,6 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
               />
             </div>
 
-            {/* LOCATION
-                        <div className={styles.advancedFilterItem}>
-                            <label>Location</label>
-                            <Dropdown
-                                value={state.selectedLocation}
-                                options={locationFilterOptions}
-                                onChange={e =>
-                                    setState(prev => ({
-                                        ...prev,
-                                        selectedLocation: e.value
-                                    }))
-                                }
-                                placeholder="All Locations"
-                                showClear
-                                filter
-                                className={styles.filterDropdown}
-                            />
-                        </div>
-
-                        VERTICAL
-                        <div className={styles.advancedFilterItem}>
-                            <label>Vertical</label>
-                            <Dropdown
-                                value={state.selectedVertical}
-                                options={verticalFilterOptions}
-                                onChange={e =>
-                                    setState(prev => ({
-                                        ...prev,
-                                        selectedVertical: e.value
-                                    }))
-                                }
-                                placeholder="All Verticals"
-                                showClear
-                                filter
-                                className={styles.filterDropdown}
-                            />
-                        </div>
-
-                        DEPARTMENT
-                        <div className={styles.advancedFilterItem}>
-                            <label>Department</label>
-                            <Dropdown
-                                value={state.selectedDepartment}
-                                options={departmentFilterOptions}
-                                onChange={e =>
-                                    setState(prev => ({
-                                        ...prev,
-                                        selectedDepartment: e.value
-                                    }))
-                                }
-                                placeholder="All Departments"
-                                showClear
-                                filter
-                                className={styles.filterDropdown}
-                            />
-                        </div> */}
-
             {/* ACTIVE / INACTIVE */}
             <div className={styles.advancedFilterItem}>
               <label>Active / Inactive</label>
@@ -1181,28 +982,15 @@ const Dashboard: React.FC<IProps> = ({ setSelectedReqId, setReqFormMode }) => {
             style={{ width: "130px" }}
           />
         </DataTable>
-
-        {/* FOOTER */}
-        {/* <div className={styles.footer}>
-                    <div className={styles.role}>
-                        <i className="pi pi-user" />
-                        Role
-
-                        <Button
-                            label="Initiator"
-                            size="small"
-                        />
-
-                        <Button
-                            label="Management"
-                            text
-                            size="small"
-                        />
-                    </div>
-                </div> */}
       </div>
     </div>
+  )}
+</>
+  
+    
   );
+
+
 };
 
 export default Dashboard;
