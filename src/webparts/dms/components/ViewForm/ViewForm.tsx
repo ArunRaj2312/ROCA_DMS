@@ -540,9 +540,7 @@ const ViewForm: React.FC<IViewFormProps> = ({
               <div className={styles.sectionTitleRow}>
                 <h3 className={styles.sectionTitle}>4. Attachments</h3>
 
-                {/* <span className={styles.hint}>
-                                    Existing request documents
-                                </span> */}
+               
               </div>
 
               {existingDocuments.length > 0 ? (
@@ -604,7 +602,9 @@ const ViewForm: React.FC<IViewFormProps> = ({
             label="Cancel"
             outlined
             severity="secondary"
-            onClick={onClose}
+            onClick={(e)=>{
+              console.log("Cancel clicked, calling onClose");
+              onClose()}}
             disabled={loading || saving}
           />
         </div>

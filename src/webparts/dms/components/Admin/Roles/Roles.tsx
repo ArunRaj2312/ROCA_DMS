@@ -154,26 +154,23 @@ const Roles: React.FC = () => {
     // Add or Update Role
     const saveRole = async () => {
 
-        if (state.selectedRoleId !== null && !isChanged) {
-            return;
-        }
+    if (state.selectedRoleId !== null && !isChanged) {
+        return;
+    }
 
-        const roleName = state.roleName.trim();
+    const roleName = state.roleName.trim();
 
-        // Validation
-        if (!roleName) {
+    // Validation
+    if (!roleName) {
+        showToast(
+            "warn",
+            "Validation",
+            "Please enter role name."
+        );
+        return;
+    }
 
-            showToast(
-                "warn",
-                "Validation",
-                "Please enter role name."
-            );
-
-            return;
-
-        }
-
-         const roleNameRegex = /^[A-Za-z\s]+$/;
+    const roleNameRegex = /^[A-Za-z\s]+$/;
 
     if (!roleNameRegex.test(roleName)) {
         showToast(
@@ -184,99 +181,100 @@ const Roles: React.FC = () => {
         return;
     }
 
+    // Check Duplicate Role
+    const isDuplicate = state.roles.some(
+        role =>
+            role.Title.toLowerCase() === roleName.toLowerCase() &&
+            role.Id !== state.selectedRoleId
+    );
 
-        // Check Duplicate Role
-        const isDuplicate = state.roles.some(
-            role =>
-                role.Title.toLowerCase() === roleName.toLowerCase() &&
-                role.Id !== state.selectedRoleId
+    if (isDuplicate) {
+        showToast(
+            "warn",
+            "Duplicate Role",
+            "This role already exists."
+        );
+        return;
+    }
+
+    const isEditing = state.selectedRoleId !== null;
+
+    try {
+
+        updateState({
+            saving: true,
+            loading:true,
+        });
+
+        const sp = getSP();
+
+        if (isEditing) {
+
+            // Update Existing Role
+            await sp.web.lists
+                .getByTitle("Roles")
+                .items
+                .getById(state.selectedRoleId!)
+                .update({
+                    Title: roleName
+                });
+
+        } else {
+
+            // Add New Role
+            await sp.web.lists
+                .getByTitle("Roles")
+                .items
+                .add({
+                    Title: roleName
+                });
+
+        }
+
+        // Refresh Roles List
+        const response = await getRoles();
+
+        updateState({
+            roles: response,
+            showDialog: false,
+            roleName: "",
+            selectedRoleId: null,
+            error: ""
+        });
+
+        setIsChanged(false);
+
+        // Success Toast
+        showToast(
+            "success",
+            "Success",
+            isEditing
+                ? "Role updated successfully."
+                : "Role added successfully."
         );
 
-        if (isDuplicate) {
+    }
+    catch (error) {
 
-            showToast(
-                "warn",
-                "Duplicate Role",
-                "This role already exists."
-            );
+        console.error("Error saving role:", error);
 
-            return;
+        showToast(
+            "error",
+            "Error",
+            "Unable to save role. Please try again."
+        );
 
-        }
+    }
+    finally {
 
-        try {
+        updateState({
+            saving: false,
+            loading:false,
+        });
 
-            updateState({
-                saving: true
-            });
+    }
 
-            const sp = getSP();
-
-            const isEditing = state.selectedRoleId !== null;
-
-            if (isEditing) {
-
-                // Update Existing Role
-                await sp.web.lists
-                    .getByTitle("Roles")
-                    .items
-                    .getById(state.selectedRoleId!)
-                    .update({
-                        Title: roleName
-                    });
-
-            }
-            else {
-
-                // Add New Role
-                await sp.web.lists
-                    .getByTitle("Roles")
-                    .items
-                    .add({
-                        Title: roleName
-                    });
-
-            }
-
-            // Close Dialog after Save
-            updateState({
-                showDialog: false,
-                roleName: "",
-                selectedRoleId: null,
-                saving: false,
-                error: ""
-            });
-
-            // Success Toast
-            showToast(
-                "success",
-                "Success",
-                isEditing
-                    ? "Role updated successfully."
-                    : "Role added successfully."
-            );
-
-            // Refresh Roles List
-            await fetchRoles();
-
-        }
-        catch (error) {
-
-            console.error("Error saving role:", error);
-
-            updateState({
-                saving: false
-            });
-
-            showToast(
-                "error",
-                "Error",
-                "Unable to save role. Please try again."
-            );
-
-        }
-
-    };
+};
 
     // Load Poppins Font
     useEffect(() => {

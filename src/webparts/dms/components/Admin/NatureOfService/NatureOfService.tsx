@@ -228,7 +228,8 @@ const NatureOfService: React.FC = () => {
         try {
 
             updateState({
-                saving: true
+                saving: true,
+                loading: true
             });
 
 
@@ -379,9 +380,9 @@ const NatureOfService: React.FC = () => {
     message={
         state.saving
             ? (state.selectedNatureOfServiceId !== null
-                ? "Updating Nature of Service..."
-                : "Adding Nature of Service...")
-            : "Loading Nature of Service..."
+                ? "Updating nature of service..."
+                : "Adding nature of service...")
+            : "Loading nature of service..."
     }
 />
 
@@ -437,7 +438,7 @@ const NatureOfService: React.FC = () => {
     {state.loading ? (
 
         <div className={styles.emptyMessage}>
-            Loading Nature of Service...
+            Loading nature of service...
         </div>
 
     ) : (
@@ -498,8 +499,8 @@ const NatureOfService: React.FC = () => {
                             className={styles.noData}
                         >
                             {state.searchText
-                                ? "No matching Nature of Service found."
-                                : "No Nature of Service available. Add a new one."}
+                                ? "No matching nature of service found."
+                                : "No nature of service available. Add a new one."}
                         </td>
                     </tr>
 

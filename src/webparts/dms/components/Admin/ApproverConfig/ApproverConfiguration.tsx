@@ -82,7 +82,10 @@ const ApproverConfiguration: React.FC = () => {
         getRoles(),
         getEmployeeMaster(),
         getApproverConfigurations(),
+
+        
       ]);
+      console.log("Employee Master Data:", employeeData);
 
       updateState({
         roles: roleData,
@@ -243,6 +246,7 @@ const ApproverConfiguration: React.FC = () => {
     try {
       updateState({
         saving: true,
+        loading: true,
       });
 
       await saveApproverConfiguration(
@@ -275,6 +279,7 @@ const ApproverConfiguration: React.FC = () => {
 
       updateState({
         saving: false,
+        loading: false,
       });
 
       showToast("error", "Error", "Unable to save Approver Configuration.");
@@ -318,9 +323,9 @@ const ApproverConfiguration: React.FC = () => {
         message={
           state.saving
             ? state.selectedConfigId !== null
-              ? "Updating Approver Configuration..."
-              : "Adding Approver Configuration..."
-            : "Loading Approver Configurations..."
+              ? "Updating approver configuration..."
+              : "Adding approver configuration..."
+            : "Loading approver configurations..."
         }
       />
 
@@ -406,7 +411,7 @@ const ApproverConfiguration: React.FC = () => {
               ) : (
                 <tr>
                   <td colSpan={3} className={styles.noData}>
-                    No Approver Configurations Found.
+                    No approver configurations found.
                   </td>
                 </tr>
               )}

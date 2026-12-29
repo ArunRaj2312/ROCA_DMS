@@ -209,9 +209,18 @@ export const AppPeoplePicker: React.FC<IAppPeoplePickerProps> = ({
           noResultsFoundText: "No user found",
         }}
         inputProps={{
-          placeholder: "Search...",
-          "aria-label": titleText,
-        }}
+  placeholder: "Search...",
+  "aria-label": titleText,
+  onKeyDown: (event) => {
+    if (
+      event.key === "Enter" &&
+      !event.currentTarget.value.trim()
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  },
+}}
         resolveDelay={200}
         onValidateInput={() => ValidationState.valid}
       />

@@ -41,6 +41,7 @@ export interface IRequest {
 
     Author: {
         Title: string;
+        EMail?: string;
     };
 
     Status: string;
@@ -61,9 +62,7 @@ export interface IDashboardState {
     fromDate: string;
     toDate: string;
 
-    selectedLocation: string | null;
-    selectedVertical: string | null;
-    selectedDepartment: string | null;
+    
     selectedActiveStatus: string | null;
 
     selectedRequest: IRequest | null;

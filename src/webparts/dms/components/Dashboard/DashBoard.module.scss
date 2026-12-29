@@ -546,23 +546,6 @@
     transition: background-color 0.2s ease;
 }
 
-// /* Option hover */
-// :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover) {
-//     background: #7f8083 !important;
-//     color: #f1f3f6 !important;
-// }
-
-// /* Selected option */
-// :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight) {
-//     background: #e5e7eb !important;
-//     color: #374151 !important;
-// }
-
-// /* Default first dropdown option */
-// :global(.p-dropdown-panel .p-dropdown-items .p-dropdown-item:first-child) {
-//     background: #7f8083 !important;
-//     color: #f1f3f6 !important;
-// }
 
 
 /* First option - grey only when no other option is hovered */
